@@ -1,0 +1,133 @@
+/* GEO Wetlands Core — Native Admin Meta Boxes & Relationship Multi-Select */
+
+.gw-meta-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+	padding: 6px 0;
+}
+
+.gw-meta-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.gw-meta-field--full {
+	grid-column: 1 / -1;
+}
+
+.gw-meta-field label {
+	font-weight: 600;
+	color: #102a33;
+}
+
+.gw-checkbox-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.gw-relationships-wrap {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 18px;
+	padding: 6px 0;
+}
+
+.gw-rel-panel {
+	border: 1px solid #d1e3e1;
+	border-radius: 6px;
+	background: #ffffff;
+	padding: 14px;
+}
+
+.gw-rel-panel__header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 12px;
+	margin-bottom: 10px;
+}
+
+.gw-rel-panel__title {
+	margin: 0 0 4px;
+	font-size: 14px;
+	color: #102a33;
+}
+
+.gw-rel-panel__count {
+	display: inline-block;
+	background: #eef6f5;
+	color: #0d7a6d;
+	border: 1px solid #d1e3e1;
+	border-radius: 999px;
+	padding: 2px 10px;
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.gw-rel-panel__toolbar {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin-bottom: 10px;
+}
+
+.gw-rel-panel__search {
+	flex: 1;
+	width: 100%;
+}
+
+.gw-rel-panel__list {
+	max-height: 220px;
+	overflow-y: auto;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 6px;
+	background: #fafafa;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.gw-rel-option {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 8px;
+	border-radius: 4px;
+	cursor: pointer;
+	background: #ffffff;
+	border: 1px solid transparent;
+}
+
+.gw-rel-option:hover {
+	border-color: #0d7a6d;
+}
+
+.gw-rel-option.is-selected {
+	background: #eef6f5;
+	border-color: #0d7a6d;
+	font-weight: 600;
+}
+
+.gw-rel-option[hidden] {
+	display: none;
+}
+
+.gw-rel-panel__empty {
+	margin: 8px 0 0;
+	color: #4a6670;
+	font-style: italic;
+}
+
+@media (max-width: 960px) {
+	.gw-meta-grid,
+	.gw-relationships-wrap {
+		grid-template-columns: 1fr;
+	}
+}

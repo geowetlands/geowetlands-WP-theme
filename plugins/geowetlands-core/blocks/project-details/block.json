@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "geowetlands/project-details",
+	"version": "1.0.0",
+	"title": "Project Metadata & Linked Entities",
+	"category": "geowetlands",
+	"icon": "admin-site-alt3",
+	"description": "Displays Project status badge, timeframe, funder, website button, Partner Organizations, and Related Knowledge Resources.",
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"section": {
+			"type": "string",
+			"default": "all"
+		}
+	},
+	"editorScript": "geowetlands-core-blocks-editor",
+	"style": "geowetlands-core-blocks-style",
+	"render": "file:./render.php"
+}

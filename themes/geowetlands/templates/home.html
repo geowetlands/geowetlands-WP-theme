@@ -1,0 +1,61 @@
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"0","bottom":"0"}}},"layout":{"type":"default"}} -->
+<main class="wp-block-group" style="margin-top:0;margin-bottom:0">
+	<!-- wp:group {"align":"full","className":"gw-page-banner","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group alignfull gw-page-banner">
+		<!-- wp:group {"align":"wide","layout":{"type":"default"}} -->
+		<div class="wp-block-group alignwide">
+			<!-- wp:paragraph {"className":"gw-section-header__eyebrow"} -->
+			<p class="gw-section-header__eyebrow">Latest from the Initiative</p>
+			<!-- /wp:paragraph -->
+			<!-- wp:heading {"level":1} -->
+			<h1 class="wp-block-heading">News &amp; Blogs</h1>
+			<!-- /wp:heading -->
+			<!-- wp:paragraph {"textColor":"muted"} -->
+			<p class="has-muted-color has-text-color">Announcements, dataset releases, policy synthesis, and technical perspectives from the global GEO Wetlands community.</p>
+			<!-- /wp:paragraph -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->
+	<div class="wp-block-group alignwide" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)">
+		<!-- wp:query {"queryId":2,"query":{"perPage":9,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"align":"wide"} -->
+		<div class="wp-block-query alignwide">
+			<!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+				<!-- wp:group {"className":"gw-archive-card","layout":{"type":"default"}} -->
+				<div class="wp-block-group gw-archive-card">
+					<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9","style":{"border":{"radius":"8px"}}} /-->
+					<!-- wp:group {"style":{"spacing":{"blockGap":"8px"}},"layout":{"type":"flex","justifyContent":"space-between"}} -->
+					<div class="wp-block-group">
+						<!-- wp:post-terms {"term":"category","fontSize":"xs"} /-->
+						<!-- wp:post-date {"fontSize":"xs","textColor":"muted"} /-->
+					</div>
+					<!-- /wp:group -->
+					<!-- wp:post-title {"level":2,"isLink":true,"fontSize":"lg"} /-->
+					<!-- wp:post-excerpt {"excerptLength":24,"fontSize":"sm","textColor":"muted"} /-->
+				</div>
+				<!-- /wp:group -->
+			<!-- /wp:post-template -->
+
+			<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|50"}}}} -->
+				<!-- wp:query-pagination-previous /-->
+				<!-- wp:query-pagination-numbers /-->
+				<!-- wp:query-pagination-next /-->
+			<!-- /wp:query-pagination -->
+
+			<!-- wp:query-no-results -->
+				<!-- wp:paragraph {"align":"center","textColor":"muted"} -->
+				<p class="has-text-align-center has-muted-color has-text-color">No news or blog posts have been published yet.</p>
+				<!-- /wp:paragraph -->
+			<!-- /wp:query-no-results -->
+		</div>
+		<!-- /wp:query -->
+	</div>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->

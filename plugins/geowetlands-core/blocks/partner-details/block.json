@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "geowetlands/partner-details",
+	"version": "1.0.0",
+	"title": "Partner Profile & Linked Contributions",
+	"category": "geowetlands",
+	"icon": "networking",
+	"description": "Displays Partner logo, Coordination Committee badge, website button, collaborating Projects, and Knowledge Resources grouped by Resource Type.",
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"section": {
+			"type": "string",
+			"default": "all"
+		}
+	},
+	"editorScript": "geowetlands-core-blocks-editor",
+	"style": "geowetlands-core-blocks-style",
+	"render": "file:./render.php"
+}

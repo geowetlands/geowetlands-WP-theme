@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "geowetlands/kb-explorer",
+	"version": "1.0.0",
+	"title": "Knowledge Base Explorer",
+	"category": "geowetlands",
+	"icon": "search",
+	"description": "Interactive, REST-powered Knowledge Base search and multi-taxonomy filter explorer with bookmarkable URL query parameters.",
+	"keywords": [ "knowledge base", "filter", "search", "resources", "datasets" ],
+	"supports": {
+		"align": [ "wide", "full" ],
+		"html": false,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"attributes": {
+		"perPage": {
+			"type": "number",
+			"default": 12
+		},
+		"defaultResourceType": {
+			"type": "string",
+			"default": ""
+		},
+		"showPartnerFilter": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"editorScript": "geowetlands-core-blocks-editor",
+	"style": "geowetlands-core-blocks-style",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

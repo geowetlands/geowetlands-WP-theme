@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "geowetlands/kb-overview",
+	"version": "1.0.0",
+	"title": "Knowledge Base Overview",
+	"category": "geowetlands",
+	"icon": "grid-view",
+	"description": "Color-coded summary cards for each Resource Type showing recent items and pre-filtered Knowledge Base links.",
+	"supports": {
+		"align": [ "wide", "full" ],
+		"html": false
+	},
+	"attributes": {
+		"itemsPerType": {
+			"type": "number",
+			"default": 3
+		}
+	},
+	"editorScript": "geowetlands-core-blocks-editor",
+	"style": "geowetlands-core-blocks-style",
+	"render": "file:./render.php"
+}

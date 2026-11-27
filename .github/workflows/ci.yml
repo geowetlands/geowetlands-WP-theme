@@ -1,0 +1,97 @@
+name: CI & Release Packages
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lint-and-verify:
+    name: PHP Lint, WPCS, theme.json Schema & Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer:v2
+          coverage: none
+
+      - name: Run PHP syntax check (php -l)
+        run: |
+          find themes plugins tests -type f -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Install Composer dev dependencies (PHPCS + WPCS)
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Run WordPress Coding Standards (PHPCS)
+        run: vendor/bin/phpcs
+
+      - name: Set up Node.js 22 for JSON Schema validation
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate theme.json syntax and WordPress v3 schema
+        run: |
+          jq empty themes/geowetlands/theme.json
+          for f in plugins/geowetlands-core/blocks/*/block.json; do
+            jq empty "$f"
+          done
+          curl -fsSL https://schemas.wp.org/trunk/theme.json -o /tmp/wp-theme-schema.json
+          npx --yes -p ajv-cli@5 -p ajv-formats@3 ajv validate \
+            --spec=draft7 \
+            --strict=false \
+            -c ajv-formats \
+            -s /tmp/wp-theme-schema.json \
+            -d themes/geowetlands/theme.json
+
+      - name: Run automated core & relationship verification suite
+        run: php tests/verify-core.php
+
+  package-and-release:
+    name: Build Installable ZIP Packages
+    needs: lint-and-verify
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package geowetlands-theme.zip & geowetlands-core-plugin.zip
+        run: |
+          mkdir -p dist
+          (cd themes && zip -r ../dist/geowetlands-theme.zip geowetlands -x "*.DS_Store")
+          (cd plugins && zip -r ../dist/geowetlands-core-plugin.zip geowetlands-core -x "*.DS_Store")
+          ls -lh dist/
+
+      - name: Upload installable ZIP artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: geowetlands-packages
+          path: |
+            dist/geowetlands-theme.zip
+            dist/geowetlands-core-plugin.zip
+          if-no-files-found: error
+
+      - name: Attach ZIP packages to GitHub Release on version tags
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/geowetlands-theme.zip
+            dist/geowetlands-core-plugin.zip

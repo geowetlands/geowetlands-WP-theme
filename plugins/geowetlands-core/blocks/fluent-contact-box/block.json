@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "geowetlands/fluent-contact-box",
+	"version": "1.0.0",
+	"title": "Fluent Forms Contact Container",
+	"category": "geowetlands",
+	"icon": "email-alt",
+	"description": "Renders a styled Fluent Forms contact form when Fluent Forms is active, with a clean graceful fallback when not yet configured.",
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"formId": {
+			"type": "number",
+			"default": 1
+		},
+		"fallbackEmail": {
+			"type": "string",
+			"default": "secretariat@geowetlands.org"
+		}
+	},
+	"editorScript": "geowetlands-core-blocks-editor",
+	"style": "geowetlands-core-blocks-style",
+	"render": "file:./render.php"
+}

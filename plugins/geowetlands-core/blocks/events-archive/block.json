@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "geowetlands/events-archive",
+	"version": "1.0.0",
+	"title": "Events Split Archive (Upcoming & Past)",
+	"category": "geowetlands",
+	"icon": "calendar",
+	"description": "Automatically splits events into Upcoming Events (_gw_start_date >= today ASC) and Past Events (_gw_start_date < today DESC).",
+	"supports": {
+		"align": [ "wide", "full" ],
+		"html": false
+	},
+	"attributes": {
+		"pastLimit": {
+			"type": "number",
+			"default": 24
+		}
+	},
+	"editorScript": "geowetlands-core-blocks-editor",
+	"style": "geowetlands-core-blocks-style",
+	"render": "file:./render.php"
+}

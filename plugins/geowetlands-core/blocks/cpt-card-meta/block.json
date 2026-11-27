@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "geowetlands/cpt-card-meta",
+	"version": "1.0.0",
+	"title": "CPT Archive Card Metadata",
+	"category": "geowetlands",
+	"icon": "info-outline",
+	"description": "Displays contextual custom field badges and metadata inside Partner, Project, Event, or Knowledge Resource Query Loop cards.",
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"html": false
+	},
+	"editorScript": "geowetlands-core-blocks-editor",
+	"style": "geowetlands-core-blocks-style",
+	"render": "file:./render.php"
+}

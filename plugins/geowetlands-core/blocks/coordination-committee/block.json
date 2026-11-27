@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "geowetlands/coordination-committee",
+	"version": "1.0.0",
+	"title": "Coordination Committee",
+	"category": "geowetlands",
+	"icon": "networking",
+	"description": "Automatically queries all Partner organizations where Coordination Committee Member is enabled.",
+	"supports": {
+		"align": [ "wide", "full" ],
+		"html": false
+	},
+	"attributes": {
+		"showDirectoryCtas": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"editorScript": "geowetlands-core-blocks-editor",
+	"style": "geowetlands-core-blocks-style",
+	"render": "file:./render.php"
+}

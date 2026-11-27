@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "geowetlands/latest-posts",
+	"version": "1.0.0",
+	"title": "Latest News & Blogs",
+	"category": "geowetlands",
+	"icon": "megaphone",
+	"description": "Displays the latest standard posts with News / Blog category badges.",
+	"supports": {
+		"align": [ "wide", "full" ],
+		"html": false
+	},
+	"attributes": {
+		"postsToShow": {
+			"type": "number",
+			"default": 3
+		}
+	},
+	"editorScript": "geowetlands-core-blocks-editor",
+	"style": "geowetlands-core-blocks-style",
+	"render": "file:./render.php"
+}

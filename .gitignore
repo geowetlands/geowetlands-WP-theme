@@ -1,10 +1,4 @@
-# WordPress - ignore core, configuration, examples, uploads and logs.
-# https://github.com/github/gitignore/blob/main/WordPress.gitignore
-
-# Core
-#
-# Note: if you want to stage/commit WP core files
-# you can delete this whole section/until Configuration.
+# WordPress core, configuration, uploads & logs
 /wp-admin/
 /wp-content/index.php
 /wp-content/languages
@@ -16,33 +10,21 @@
 /readme.html
 /wp-*.php
 /xmlrpc.php
-
-# Configuration
 wp-config.php
-
-# Example themes
 /wp-content/themes/twenty*/
-
-# Example plugin
 /wp-content/plugins/hello.php
-
-# Uploads
 /wp-content/uploads/
-
-# Log files
-*.log
-
-# htaccess
 /.htaccess
 
-# All plugins
-#
-# Note: If you wish to whitelist plugins,
-# uncomment the next line
-#/wp-content/plugins
+# Logs & caches
+*.log
+.phpunit.result.cache
+.phpcs-cache
 
-# All themes
-#
-# Note: If you wish to whitelist themes,
-# uncomment the next line
-#/wp-content/themes
+# Dependencies & build artifacts
+/vendor/
+/node_modules/
+/dist/
+/*.zip
+.wp-env/
+.DS_Store

@@ -1,0 +1,321 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"layout": {
+			"contentSize": "780px",
+			"wideSize": "1240px"
+		},
+		"color": {
+			"custom": true,
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{
+					"slug": "primary",
+					"color": "#0D7A6D",
+					"name": "Wetland Teal (Primary)"
+				},
+				{
+					"slug": "primary-dark",
+					"color": "#095C52",
+					"name": "Wetland Teal Dark"
+				},
+				{
+					"slug": "secondary",
+					"color": "#0059A5",
+					"name": "GEO Blue (Secondary)"
+				},
+				{
+					"slug": "secondary-dark",
+					"color": "#00427A",
+					"name": "GEO Blue Dark"
+				},
+				{
+					"slug": "accent",
+					"color": "#D97706",
+					"name": "Warm Amber (Accent)"
+				},
+				{
+					"slug": "accent-dark",
+					"color": "#B45309",
+					"name": "Warm Amber Dark (CTA)"
+				},
+				{
+					"slug": "base",
+					"color": "#FFFFFF",
+					"name": "Background White"
+				},
+				{
+					"slug": "surface",
+					"color": "#EEF6F5",
+					"name": "Surface Soft Mist"
+				},
+				{
+					"slug": "border",
+					"color": "#D1E3E1",
+					"name": "Subtle Border"
+				},
+				{
+					"slug": "contrast",
+					"color": "#102A33",
+					"name": "Text Primary (Deep Slate)"
+				},
+				{
+					"slug": "muted",
+					"color": "#4A6670",
+					"name": "Text Muted"
+				},
+				{
+					"slug": "badge-dataset",
+					"color": "#0D7A6D",
+					"name": "Resource Badge: Dataset"
+				},
+				{
+					"slug": "badge-methodology",
+					"color": "#0059A5",
+					"name": "Resource Badge: Methodology"
+				},
+				{
+					"slug": "badge-case-study",
+					"color": "#2B6CB0",
+					"name": "Resource Badge: Case Study"
+				},
+				{
+					"slug": "badge-course",
+					"color": "#7C3AED",
+					"name": "Resource Badge: Course"
+				},
+				{
+					"slug": "badge-software",
+					"color": "#B45309",
+					"name": "Resource Badge: Software"
+				}
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"slug": "system",
+					"name": "System UI Editorial",
+					"fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen-Sans, Ubuntu, Cantarell, \"Helvetica Neue\", sans-serif"
+				},
+				{
+					"slug": "mono",
+					"name": "System Monospace",
+					"fontFamily": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace"
+				}
+			],
+			"fontSizes": [
+				{
+					"slug": "xs",
+					"size": "0.75rem",
+					"name": "Extra Small",
+					"fluid": false
+				},
+				{
+					"slug": "sm",
+					"size": "0.875rem",
+					"name": "Small",
+					"fluid": false
+				},
+				{
+					"slug": "base",
+					"size": "1rem",
+					"name": "Base",
+					"fluid": {
+						"min": "1rem",
+						"max": "1.0625rem"
+					}
+				},
+				{
+					"slug": "lg",
+					"size": "1.1875rem",
+					"name": "Large",
+					"fluid": {
+						"min": "1.125rem",
+						"max": "1.25rem"
+					}
+				},
+				{
+					"slug": "xl",
+					"size": "1.5rem",
+					"name": "Extra Large",
+					"fluid": {
+						"min": "1.3rem",
+						"max": "1.6rem"
+					}
+				},
+				{
+					"slug": "2xl",
+					"size": "2rem",
+					"name": "2X Large",
+					"fluid": {
+						"min": "1.65rem",
+						"max": "2.125rem"
+					}
+				},
+				{
+					"slug": "3xl",
+					"size": "2.75rem",
+					"name": "3X Large (Hero)",
+					"fluid": {
+						"min": "2rem",
+						"max": "2.875rem"
+					}
+				}
+			]
+		},
+		"spacing": {
+			"defaultSpacingSizes": false,
+			"units": [ "px", "rem", "%", "vw", "vh" ],
+			"spacingSizes": [
+				{
+					"slug": "20",
+					"size": "0.5rem",
+					"name": "XS (8px)"
+				},
+				{
+					"slug": "30",
+					"size": "1rem",
+					"name": "SM (16px)"
+				},
+				{
+					"slug": "40",
+					"size": "1.5rem",
+					"name": "MD (24px)"
+				},
+				{
+					"slug": "50",
+					"size": "2.5rem",
+					"name": "LG (40px)"
+				},
+				{
+					"slug": "60",
+					"size": "4rem",
+					"name": "XL (64px)"
+				},
+				{
+					"slug": "70",
+					"size": "5.5rem",
+					"name": "2XL (88px)"
+				}
+			]
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--base)",
+			"text": "var(--wp--preset--color--contrast)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--system)",
+			"fontSize": "var(--wp--preset--font-size--base)",
+			"lineHeight": "1.65"
+		},
+		"spacing": {
+			"blockGap": "1.5rem",
+			"padding": {
+				"top": "0px",
+				"right": "clamp(1.25rem, 4vw, 2.5rem)",
+				"bottom": "0px",
+				"left": "clamp(1.25rem, 4vw, 2.5rem)"
+			}
+		},
+		"elements": {
+			"heading": {
+				"color": {
+					"text": "var(--wp--preset--color--contrast)"
+				},
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--system)",
+					"fontWeight": "700",
+					"lineHeight": "1.22",
+					"letterSpacing": "-0.018em"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--3xl)"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--2xl)"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--xl)"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--primary)"
+				},
+				":hover": {
+					"color": {
+						"text": "var(--wp--preset--color--primary-dark)"
+					}
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--primary)",
+					"text": "var(--wp--preset--color--base)"
+				},
+				"border": {
+					"radius": "8px"
+				},
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--sm)",
+					"fontWeight": "600"
+				},
+				":hover": {
+					"color": {
+						"background": "var(--wp--preset--color--primary-dark)",
+						"text": "var(--wp--preset--color--base)"
+					}
+				}
+			}
+		}
+	},
+	"templateParts": [
+		{
+			"name": "header",
+			"title": "Site Header",
+			"area": "header"
+		},
+		{
+			"name": "footer",
+			"title": "Site Footer",
+			"area": "footer"
+		}
+	],
+	"customTemplates": [
+		{
+			"name": "page-community",
+			"title": "Community Hub",
+			"postTypes": [ "page" ]
+		},
+		{
+			"name": "page-contact",
+			"title": "Contact Page (Fluent Forms)",
+			"postTypes": [ "page" ]
+		},
+		{
+			"name": "page-about",
+			"title": "About GEO Wetlands",
+			"postTypes": [ "page" ]
+		},
+		{
+			"name": "page-work-programme",
+			"title": "Work Programme",
+			"postTypes": [ "page" ]
+		}
+	]
+}

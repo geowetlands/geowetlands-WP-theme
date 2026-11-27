@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "geowetlands/resource-details",
+	"version": "1.0.0",
+	"title": "Knowledge Resource Details & Relations",
+	"category": "geowetlands",
+	"icon": "book-alt",
+	"description": "Displays Knowledge Resource badges, taxonomy tags, metadata summary box, and linked Partners & Projects.",
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+		"section": {
+			"type": "string",
+			"default": "all"
+		}
+	},
+	"editorScript": "geowetlands-core-blocks-editor",
+	"style": "geowetlands-core-blocks-style",
+	"render": "file:./render.php"
+}

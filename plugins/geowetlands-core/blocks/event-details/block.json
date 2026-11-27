@@ -1,0 +1,17 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "geowetlands/event-details",
+	"version": "1.0.0",
+	"title": "Event Schedule & Registration Box",
+	"category": "geowetlands",
+	"icon": "calendar-alt",
+	"description": "Displays Event date range, location, upcoming/past status, taxonomy tags, and registration CTA.",
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"html": false
+	},
+	"editorScript": "geowetlands-core-blocks-editor",
+	"style": "geowetlands-core-blocks-style",
+	"render": "file:./render.php"
+}

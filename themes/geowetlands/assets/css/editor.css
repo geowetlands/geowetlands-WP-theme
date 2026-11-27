@@ -1,0 +1,9 @@
+/* GEO Wetlands Block Editor Fidelity Adjustments */
+
+.editor-styles-wrapper .gw-site-header {
+	position: static;
+}
+
+.editor-styles-wrapper .gw-search-dialog {
+	display: none;
+}
