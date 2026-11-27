@@ -234,6 +234,57 @@
 		},
 	} );
 
+	registerBlockType( 'geowetlands/hero-banner', {
+		edit: makeServerBlockEdit( 'geowetlands/hero-banner', function ( props ) {
+			const attrs = props.attributes;
+			return [
+				el( TextControl, {
+					key: 'eyebrow',
+					label: __( 'Eyebrow Label', 'geowetlands-core' ),
+					value: attrs.eyebrow || '',
+					onChange: function ( val ) {
+						props.setAttributes( { eyebrow: val } );
+					},
+				} ),
+				el( TextControl, {
+					key: 'heading',
+					label: __( 'Main Headline', 'geowetlands-core' ),
+					value: attrs.heading || '',
+					onChange: function ( val ) {
+						props.setAttributes( { heading: val } );
+					},
+				} ),
+				el( TextControl, {
+					key: 'lead',
+					label: __( 'Lead Description', 'geowetlands-core' ),
+					value: attrs.lead || '',
+					onChange: function ( val ) {
+						props.setAttributes( { lead: val } );
+					},
+				} ),
+				el( TextControl, {
+					key: 'searchPlaceholder',
+					label: __( 'Search Input Placeholder', 'geowetlands-core' ),
+					value: attrs.searchPlaceholder || '',
+					onChange: function ( val ) {
+						props.setAttributes( { searchPlaceholder: val } );
+					},
+				} ),
+				el( TextControl, {
+					key: 'searchButtonLabel',
+					label: __( 'Search Button Label', 'geowetlands-core' ),
+					value: attrs.searchButtonLabel || '',
+					onChange: function ( val ) {
+						props.setAttributes( { searchButtonLabel: val } );
+					},
+				} ),
+			];
+		} ),
+		save: function () {
+			return null;
+		},
+	} );
+
 	registerBlockType( 'geowetlands/fluent-contact-box', {
 		edit: makeServerBlockEdit( 'geowetlands/fluent-contact-box', function ( props ) {
 			return [

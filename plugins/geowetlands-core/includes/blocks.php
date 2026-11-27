@@ -64,6 +64,7 @@ function geowetlands_core_register_blocks() {
 	);
 
 	$block_dirs = array(
+		'hero-banner',
 		'kb-explorer',
 		'kb-overview',
 		'upcoming-events',

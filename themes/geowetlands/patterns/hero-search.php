@@ -3,7 +3,7 @@
  * Title: Hero Search Banner
  * Slug: geowetlands/hero-search
  * Categories: geowetlands-sections, banner
- * Description: Prominent GEO Wetlands hero banner with Knowledge Base search bar and quick links to Resource Types.
+ * Description: Prominent GEO Wetlands hero banner with rotating satellite background imagery, Knowledge Base search bar, and quick links to Resource Types.
  *
  * @package GeoWetlands
  */
@@ -12,7 +12,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$kb_url = home_url( '/knowledge-base/' );
+if ( defined( 'GEOWETLANDS_CORE_VERSION' ) ) :
+	?>
+<!-- wp:geowetlands/hero-banner {"align":"full"} /-->
+	<?php
+	return;
+endif;
+
+$gw_kb_url = home_url( '/knowledge-base/' );
 ?>
 <!-- wp:html -->
 <section class="gw-hero" aria-labelledby="gw-hero-heading">
@@ -25,7 +32,7 @@ $kb_url = home_url( '/knowledge-base/' );
 			<?php esc_html_e( 'Connecting space agencies, researchers, policy conventions, and national focal points with validated geospatial datasets, monitoring methodologies, and open-source wetland tools.', 'geowetlands' ); ?>
 		</p>
 
-		<form class="gw-hero__search" role="search" method="get" action="<?php echo esc_url( $kb_url ); ?>">
+		<form class="gw-hero__search" role="search" method="get" action="<?php echo esc_url( $gw_kb_url ); ?>">
 			<label class="screen-reader-text" for="gw-hero-kb-q">
 				<?php esc_html_e( 'Search the GEO Wetlands Knowledge Base', 'geowetlands' ); ?>
 			</label>
@@ -43,19 +50,19 @@ $kb_url = home_url( '/knowledge-base/' );
 
 		<div class="gw-hero__quick-links" aria-label="<?php esc_attr_e( 'Browse by Resource Type', 'geowetlands' ); ?>">
 			<span><?php esc_html_e( 'Browse:', 'geowetlands' ); ?></span>
-			<a class="gw-hero__quick-pill" href="<?php echo esc_url( add_query_arg( 'resource_type', 'dataset', $kb_url ) ); ?>">
+			<a class="gw-hero__quick-pill" href="<?php echo esc_url( add_query_arg( 'resource_type', 'dataset', $gw_kb_url ) ); ?>">
 				<?php esc_html_e( 'Datasets', 'geowetlands' ); ?>
 			</a>
-			<a class="gw-hero__quick-pill" href="<?php echo esc_url( add_query_arg( 'resource_type', 'methodology', $kb_url ) ); ?>">
+			<a class="gw-hero__quick-pill" href="<?php echo esc_url( add_query_arg( 'resource_type', 'methodology', $gw_kb_url ) ); ?>">
 				<?php esc_html_e( 'Methodologies', 'geowetlands' ); ?>
 			</a>
-			<a class="gw-hero__quick-pill" href="<?php echo esc_url( add_query_arg( 'resource_type', 'case-study', $kb_url ) ); ?>">
+			<a class="gw-hero__quick-pill" href="<?php echo esc_url( add_query_arg( 'resource_type', 'case-study', $gw_kb_url ) ); ?>">
 				<?php esc_html_e( 'Case Studies', 'geowetlands' ); ?>
 			</a>
-			<a class="gw-hero__quick-pill" href="<?php echo esc_url( add_query_arg( 'resource_type', 'course', $kb_url ) ); ?>">
+			<a class="gw-hero__quick-pill" href="<?php echo esc_url( add_query_arg( 'resource_type', 'course', $gw_kb_url ) ); ?>">
 				<?php esc_html_e( 'Courses', 'geowetlands' ); ?>
 			</a>
-			<a class="gw-hero__quick-pill" href="<?php echo esc_url( add_query_arg( 'resource_type', 'software', $kb_url ) ); ?>">
+			<a class="gw-hero__quick-pill" href="<?php echo esc_url( add_query_arg( 'resource_type', 'software', $gw_kb_url ) ); ?>">
 				<?php esc_html_e( 'Software', 'geowetlands' ); ?>
 			</a>
 		</div>

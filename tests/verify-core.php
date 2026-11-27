@@ -248,10 +248,15 @@ gw_assert( gw_contrast_ratio( '#102A33', '#FFFFFF' ) >= 12.0, 'Body text (#102A3
 gw_assert( gw_contrast_ratio( '#4A6670', '#FFFFFF' ) >= 4.5, 'Muted text (#4A6670) on white meets WCAG AA.' );
 
 // ---------------------------------------------------------------------------
-// 5. Verify Block Manifests & Theme Templates
+// 5. Verify Block Manifests, Hero Carousel Sanitizers & Theme Templates
 // ---------------------------------------------------------------------------
+gw_assert( '12,45,78' === geowetlands_core_sanitize_id_csv( ' 12, abc, 45, 12, 0, 78 ' ), 'Hero gallery CSV sanitizer deduplicates and filters positive IDs.' );
+gw_assert( 30 === geowetlands_core_sanitize_hero_interval( '' ), 'Hero interval defaults to 30 seconds.' );
+gw_assert( 5 === geowetlands_core_sanitize_hero_interval( 2 ), 'Hero interval clamps minimum to 5 seconds.' );
+gw_assert( 45 === geowetlands_core_sanitize_hero_interval( '45' ), 'Hero interval accepts custom seconds.' );
+
 $block_json_files = glob( dirname( __DIR__ ) . '/plugins/geowetlands-core/blocks/*/block.json' );
-gw_assert( 12 === count( $block_json_files ), 'All 12 dynamic block manifests exist.' );
+gw_assert( 13 === count( $block_json_files ), 'All 13 dynamic block manifests exist.' );
 foreach ( $block_json_files as $bfile ) {
 	$bjson = json_decode( (string) file_get_contents( $bfile ), true );
 	gw_assert( is_array( $bjson ) && 3 === ( $bjson['apiVersion'] ?? 0 ), basename( dirname( $bfile ) ) . '/block.json is valid apiVersion 3 JSON.' );

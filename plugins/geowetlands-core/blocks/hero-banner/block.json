@@ -1,0 +1,44 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "geowetlands/hero-banner",
+	"version": "1.0.0",
+	"title": "Hero Search & Satellite Imagery Banner",
+	"category": "geowetlands",
+	"icon": "format-gallery",
+	"description": "Landing page hero with Knowledge Base search, quick Resource Type pills, and rotating background satellite imagery managed on Pages → Home.",
+	"supports": {
+		"align": [ "full" ],
+		"html": false
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		},
+		"eyebrow": {
+			"type": "string",
+			"default": "Group on Earth Observations · Global Wetlands Initiative"
+		},
+		"heading": {
+			"type": "string",
+			"default": "Earth Observation Knowledge & Open Data for the World’s Wetlands"
+		},
+		"lead": {
+			"type": "string",
+			"default": "Connecting space agencies, researchers, policy conventions, and national focal points with validated geospatial datasets, monitoring methodologies, and open-source wetland tools."
+		},
+		"searchPlaceholder": {
+			"type": "string",
+			"default": "Search datasets, methodologies, mangroves, peatlands, SDG 6.6.1…"
+		},
+		"searchButtonLabel": {
+			"type": "string",
+			"default": "Search Knowledge Base"
+		}
+	},
+	"editorScript": "geowetlands-core-blocks-editor",
+	"style": "geowetlands-core-blocks-style",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}

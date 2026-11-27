@@ -68,6 +68,38 @@ function geowetlands_core_sanitize_flag_meta( $value ) {
 }
 
 /**
+ * Sanitizes a comma-separated list of image attachment IDs into a deduplicated CSV string.
+ *
+ * @param mixed $value Raw CSV string or array of IDs.
+ * @return string Clean comma-separated positive integer IDs (e.g. "12,45,78").
+ */
+function geowetlands_core_sanitize_id_csv( $value ) {
+	$parts = is_array( $value ) ? $value : explode( ',', (string) $value );
+	$clean = array();
+	foreach ( $parts as $raw_id ) {
+		$att_id = absint( trim( (string) $raw_id ) );
+		if ( $att_id > 0 ) {
+			$clean[ $att_id ] = $att_id;
+		}
+	}
+	return implode( ',', array_values( $clean ) );
+}
+
+/**
+ * Sanitizes hero carousel rotation interval in seconds (clamped between 5 and 300).
+ *
+ * @param mixed $value Raw interval value.
+ * @return int
+ */
+function geowetlands_core_sanitize_hero_interval( $value ) {
+	$seconds = absint( $value );
+	if ( 0 === $seconds ) {
+		return 30;
+	}
+	return max( 5, min( 300, $seconds ) );
+}
+
+/**
  * Authorization callback allowing editors of a post to update protected (_gw_*) meta via REST API.
  *
  * @param bool   $allowed  Whether the user can add the post meta.
@@ -185,6 +217,20 @@ function geowetlands_core_register_meta_fields() {
 				'default'           => '',
 			),
 		),
+		'page'        => array(
+			'_gw_hero_gallery_ids'      => array(
+				'type'              => 'string',
+				'description'       => __( 'Comma-separated Media Library image IDs for the Front Page hero background carousel.', 'geowetlands-core' ),
+				'sanitize_callback' => 'geowetlands_core_sanitize_id_csv',
+				'default'           => '',
+			),
+			'_gw_hero_interval_seconds' => array(
+				'type'              => 'integer',
+				'description'       => __( 'Rotation interval in seconds for the Front Page hero satellite imagery carousel.', 'geowetlands-core' ),
+				'sanitize_callback' => 'geowetlands_core_sanitize_hero_interval',
+				'default'           => 30,
+			),
+		),
 	);
 
 	foreach ( $meta_definitions as $post_type => $fields ) {
@@ -208,6 +254,26 @@ function geowetlands_core_register_meta_fields() {
 add_action( 'init', 'geowetlands_core_register_meta_fields', 10 );
 
 /**
+ * Checks whether a given page post is the portal's Front Page (or `home` slug).
+ *
+ * @param WP_Post|int|null $post Post object or ID.
+ * @return bool
+ */
+function geowetlands_core_is_front_page_post( $post ) {
+	$post_obj = get_post( $post );
+	if ( ! $post_obj || 'page' !== $post_obj->post_type ) {
+		return false;
+	}
+
+	$front_id = (int) get_option( 'page_on_front', 0 );
+	if ( $front_id > 0 && (int) $post_obj->ID === $front_id ) {
+		return true;
+	}
+
+	return 0 === $front_id && 'home' === $post_obj->post_name;
+}
+
+/**
  * Enqueues admin styles and scripts for GEO Wetlands meta boxes.
  *
  * @param string $hook_suffix Current admin page hook.
@@ -219,7 +285,7 @@ function geowetlands_core_enqueue_admin_assets( $hook_suffix ) {
 	}
 
 	$screen = get_current_screen();
-	if ( ! $screen || ! in_array( $screen->post_type, array( 'kb_resource', 'partner', 'project', 'event' ), true ) ) {
+	if ( ! $screen || ! in_array( $screen->post_type, array( 'kb_resource', 'partner', 'project', 'event', 'page' ), true ) ) {
 		return;
 	}
 
@@ -229,6 +295,18 @@ function geowetlands_core_enqueue_admin_assets( $hook_suffix ) {
 		array(),
 		GEOWETLANDS_CORE_VERSION
 	);
+
+	if ( 'page' === $screen->post_type ) {
+		wp_enqueue_media();
+		wp_enqueue_script(
+			'geowetlands-core-admin-hero-gallery',
+			GEOWETLANDS_CORE_URL . 'assets/js/admin-hero-gallery.js',
+			array(),
+			GEOWETLANDS_CORE_VERSION,
+			true
+		);
+		return;
+	}
 
 	wp_enqueue_script(
 		'geowetlands-core-admin-relationships',
@@ -241,11 +319,24 @@ function geowetlands_core_enqueue_admin_assets( $hook_suffix ) {
 add_action( 'admin_enqueue_scripts', 'geowetlands_core_enqueue_admin_assets' );
 
 /**
- * Registers native meta boxes for all GEO Wetlands custom post types.
+ * Registers native meta boxes for all GEO Wetlands custom post types and the Front Page.
  *
+ * @param string           $post_type Current post type.
+ * @param WP_Post|stdClass $post      Current post object.
  * @return void
  */
-function geowetlands_core_register_meta_boxes() {
+function geowetlands_core_register_meta_boxes( $post_type, $post = null ) {
+	if ( 'page' === $post_type && $post instanceof WP_Post && geowetlands_core_is_front_page_post( $post ) ) {
+		add_meta_box(
+			'geowetlands_front_hero_carousel',
+			__( 'Hero Satellite Imagery Carousel (Landing Page)', 'geowetlands-core' ),
+			'geowetlands_core_render_front_hero_meta_box',
+			'page',
+			'normal',
+			'high'
+		);
+	}
+
 	add_meta_box(
 		'geowetlands_kb_resource_meta',
 		__( 'Knowledge Resource Metadata', 'geowetlands-core' ),
@@ -282,7 +373,7 @@ function geowetlands_core_register_meta_boxes() {
 		'high'
 	);
 }
-add_action( 'add_meta_boxes', 'geowetlands_core_register_meta_boxes' );
+add_action( 'add_meta_boxes', 'geowetlands_core_register_meta_boxes', 10, 2 );
 
 /**
  * Renders the Knowledge Resource metadata meta box.
@@ -537,7 +628,108 @@ function geowetlands_core_render_event_meta_box( $post ) {
 }
 
 /**
- * Saves custom meta fields for GEO Wetlands CPTs when submitted from WP Admin.
+ * Renders the Front Page Hero Satellite Imagery Carousel meta box on Pages -> Home.
+ *
+ * @param WP_Post $post Current page object.
+ * @return void
+ */
+function geowetlands_core_render_front_hero_meta_box( $post ) {
+	wp_nonce_field( 'geowetlands_save_meta_' . $post->ID, 'geowetlands_meta_nonce' );
+
+	$csv_ids  = geowetlands_core_sanitize_id_csv( get_post_meta( $post->ID, '_gw_hero_gallery_ids', true ) );
+	$interval = geowetlands_core_sanitize_hero_interval( get_post_meta( $post->ID, '_gw_hero_interval_seconds', true ) );
+
+	$id_list = '' !== $csv_ids ? array_map( 'absint', explode( ',', $csv_ids ) ) : array();
+	$slides  = array();
+
+	foreach ( $id_list as $att_id ) {
+		$thumb_url = wp_get_attachment_image_url( $att_id, 'medium' );
+		if ( ! $thumb_url ) {
+			$thumb_url = wp_get_attachment_image_url( $att_id, 'full' );
+		}
+		if ( ! $thumb_url ) {
+			continue;
+		}
+		$slides[] = array(
+			'id'      => $att_id,
+			'thumb'   => $thumb_url,
+			'title'   => get_the_title( $att_id ),
+			'caption' => (string) wp_get_attachment_caption( $att_id ),
+		);
+	}
+	?>
+	<div class="gw-hero-admin" data-gw-hero-gallery-box>
+		<div class="gw-hero-admin__toolbar">
+			<div class="gw-hero-admin__buttons">
+				<button type="button" class="button button-primary" data-gw-hero-add>
+					<?php esc_html_e( 'Add / Select Satellite Images', 'geowetlands-core' ); ?>
+				</button>
+				<button type="button" class="button" data-gw-hero-clear <?php echo empty( $slides ) ? 'hidden' : ''; ?>>
+					<?php esc_html_e( 'Clear all images', 'geowetlands-core' ); ?>
+				</button>
+			</div>
+
+			<div class="gw-hero-admin__interval">
+				<label for="gw_hero_interval_seconds"><?php esc_html_e( 'Rotate every (seconds):', 'geowetlands-core' ); ?></label>
+				<input
+					type="number"
+					id="gw_hero_interval_seconds"
+					name="_gw_hero_interval_seconds"
+					value="<?php echo esc_attr( (string) $interval ); ?>"
+					min="5"
+					max="300"
+					step="1"
+				/>
+			</div>
+		</div>
+
+		<input
+			type="hidden"
+			name="_gw_hero_gallery_ids"
+			value="<?php echo esc_attr( $csv_ids ); ?>"
+			data-gw-hero-ids
+		/>
+
+		<p class="gw-hero-admin__empty" data-gw-hero-empty <?php echo ! empty( $slides ) ? 'hidden' : ''; ?>>
+			<?php esc_html_e( 'No carousel slides selected yet. If left empty, the landing page hero automatically uses this page’s Featured Image (if set), or falls back to the teal contour background.', 'geowetlands-core' ); ?>
+		</p>
+
+		<div class="gw-hero-admin__list" data-gw-hero-list>
+			<?php foreach ( $slides as $slide ) : ?>
+				<div class="gw-hero-admin-item" data-attachment-id="<?php echo esc_attr( (string) $slide['id'] ); ?>">
+					<div class="gw-hero-admin-item__thumb">
+						<img src="<?php echo esc_url( $slide['thumb'] ); ?>" alt="" />
+					</div>
+					<div class="gw-hero-admin-item__meta">
+						<strong class="gw-hero-admin-item__title">
+							<?php echo esc_html( '' !== $slide['title'] ? $slide['title'] : '#' . $slide['id'] ); ?>
+						</strong>
+						<span class="gw-hero-admin-item__caption">
+							<?php if ( '' !== $slide['caption'] ) : ?>
+								<?php echo esc_html( $slide['caption'] ); ?>
+							<?php else : ?>
+								<em><?php esc_html_e( 'No caption set (optional — edit in Media Library)', 'geowetlands-core' ); ?></em>
+							<?php endif; ?>
+						</span>
+					</div>
+					<div class="gw-hero-admin-item__actions">
+						<button type="button" class="button button-small" data-gw-move="-1" aria-label="<?php esc_attr_e( 'Move earlier', 'geowetlands-core' ); ?>">←</button>
+						<button type="button" class="button button-small" data-gw-move="1" aria-label="<?php esc_attr_e( 'Move later', 'geowetlands-core' ); ?>">→</button>
+						<button type="button" class="button button-small gw-hero-admin-item__remove" data-gw-remove aria-label="<?php esc_attr_e( 'Remove image', 'geowetlands-core' ); ?>">×</button>
+					</div>
+				</div>
+			<?php endforeach; ?>
+		</div>
+
+		<p class="description">
+			<?php esc_html_e( 'Tip: Set an image’s "Caption" field in the Media Library (e.g., "Copernicus Sentinel-2 · Okavango Delta") to display a subtle satellite credit in the bottom-right corner of the hero banner.', 'geowetlands-core' ); ?>
+		</p>
+	</div>
+	<?php
+}
+
+/**
+ * Saves custom meta fields for GEO Wetlands CPTs and Front Page when submitted from WP Admin.
  *
  * @param int     $post_id Post ID.
  * @param WP_Post $post    Post object.
@@ -566,6 +758,14 @@ function geowetlands_core_save_meta_boxes( $post_id, $post ) {
 	}
 
 	switch ( $post->post_type ) {
+		case 'page':
+			$gallery_csv = isset( $_POST['_gw_hero_gallery_ids'] ) ? geowetlands_core_sanitize_id_csv( wp_unslash( $_POST['_gw_hero_gallery_ids'] ) ) : '';
+			$interval    = isset( $_POST['_gw_hero_interval_seconds'] ) ? geowetlands_core_sanitize_hero_interval( wp_unslash( $_POST['_gw_hero_interval_seconds'] ) ) : 30;
+
+			update_post_meta( $post_id, '_gw_hero_gallery_ids', $gallery_csv );
+			update_post_meta( $post_id, '_gw_hero_interval_seconds', $interval );
+			break;
+
 		case 'kb_resource':
 			$external_url = isset( $_POST['_gw_external_url'] ) ? esc_url_raw( wp_unslash( $_POST['_gw_external_url'] ) ) : '';
 			$coverage     = isset( $_POST['_gw_coverage'] ) ? sanitize_text_field( wp_unslash( $_POST['_gw_coverage'] ) ) : '';
