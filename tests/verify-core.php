@@ -291,5 +291,59 @@ foreach ( $required_templates as $tpl ) {
 	);
 }
 
+// ---------------------------------------------------------------------------
+// 6. Verify GitHub Releases Auto-Updater (Plugin & Theme)
+// ---------------------------------------------------------------------------
+gw_assert( '1.4.0' === GeoWetlands_Core_Updater::normalize_version( 'v1.4.0' ), 'Updater strips leading v from release tags.' );
+gw_assert( null === GeoWetlands_Core_Updater::parse_release_payload( array( 'tag_name' => 'v1.4.0', 'draft' => true ) ), 'Updater ignores draft releases.' );
+gw_assert( null === GeoWetlands_Core_Updater::parse_release_payload( array( 'tag_name' => 'v1.4.0-rc1', 'prerelease' => true ) ), 'Updater ignores prereleases.' );
+
+$parsed_rel = GeoWetlands_Core_Updater::parse_release_payload(
+	array(
+		'tag_name'     => 'v2.0.0',
+		'html_url'     => 'https://github.com/geowetlands/geowetlands-WP-theme/releases/tag/v2.0.0',
+		'published_at' => '2026-12-02T20:00:00Z',
+		'body'         => 'Release notes',
+		'assets'       => array(
+			array(
+				'name'                 => 'geowetlands-core-plugin.zip',
+				'browser_download_url' => 'https://github.com/geowetlands/geowetlands-WP-theme/releases/download/v2.0.0/geowetlands-core-plugin.zip',
+			),
+			array(
+				'name'                 => 'geowetlands-theme.zip',
+				'browser_download_url' => 'https://github.com/geowetlands/geowetlands-WP-theme/releases/download/v2.0.0/geowetlands-theme.zip',
+			),
+		),
+	)
+);
+gw_assert( is_array( $parsed_rel ) && '2.0.0' === $parsed_rel['version'], 'Updater extracts normalized version and release assets.' );
+
+// Newer release populates transient->response for both plugin and theme.
+set_site_transient( GeoWetlands_Core_Updater::CACHE_KEY, $parsed_rel, 3600 );
+$plugin_transient = (object) array( 'checked' => array( GeoWetlands_Core_Updater::PLUGIN_BASENAME => GEOWETLANDS_CORE_VERSION ), 'response' => array(), 'no_update' => array() );
+$plugin_transient = GeoWetlands_Core_Updater::filter_plugin_updates( $plugin_transient );
+gw_assert(
+	isset( $plugin_transient->response[ GeoWetlands_Core_Updater::PLUGIN_BASENAME ] ) && '2.0.0' === $plugin_transient->response[ GeoWetlands_Core_Updater::PLUGIN_BASENAME ]->new_version,
+	'Newer GitHub release populates plugin update response.'
+);
+
+$theme_transient = (object) array( 'checked' => array( 'geowetlands' => '1.3.0' ), 'response' => array(), 'no_update' => array() );
+$theme_transient = GeoWetlands_Core_Updater::filter_theme_updates( $theme_transient );
+gw_assert(
+	isset( $theme_transient->response['geowetlands'] ) && '2.0.0' === $theme_transient->response['geowetlands']['new_version'],
+	'Newer GitHub release populates theme update response.'
+);
+
+// Matching version populates transient->no_update so WordPress displays the native auto-updates toggle.
+$parsed_rel['version'] = GEOWETLANDS_CORE_VERSION;
+set_site_transient( GeoWetlands_Core_Updater::CACHE_KEY, $parsed_rel, 3600 );
+$plugin_current = (object) array( 'checked' => array( GeoWetlands_Core_Updater::PLUGIN_BASENAME => GEOWETLANDS_CORE_VERSION ), 'response' => array(), 'no_update' => array() );
+$plugin_current = GeoWetlands_Core_Updater::filter_plugin_updates( $plugin_current );
+gw_assert(
+	isset( $plugin_current->no_update[ GeoWetlands_Core_Updater::PLUGIN_BASENAME ] ) && ! isset( $plugin_current->response[ GeoWetlands_Core_Updater::PLUGIN_BASENAME ] ),
+	'Up-to-date plugin populates no_update (enabling WP native auto-updates toggle).'
+);
+
 echo sprintf( "Completed %d assertions with %d failures.\n", $assertions, $failures );
 exit( $failures > 0 ? 1 : 0 );
+

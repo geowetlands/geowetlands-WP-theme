@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GEOWETLANDS_THEME_VERSION', '1.2.0' );
+define( 'GEOWETLANDS_THEME_VERSION', '1.3.0' );
 
 /**
  * Sets up theme defaults and registers support for WordPress Block Theme features.

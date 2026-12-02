@@ -421,4 +421,34 @@ function register_block_type( $block_type, $args = array() ) {
 	$GLOBALS['gw_test_state']['registered_blocks'][ (string) $block_type ] = $args;
 	return true;
 }
+function get_site_transient( $key ) {
+	return array_key_exists( $key, $GLOBALS['gw_test_state']['transients'] ?? array() ) ? $GLOBALS['gw_test_state']['transients'][ $key ] : false;
+}
+function set_site_transient( $key, $value, $expiration = 0 ) {
+	unset( $expiration );
+	$GLOBALS['gw_test_state']['transients'][ $key ] = $value;
+	return true;
+}
+function delete_site_transient( $key ) {
+	unset( $GLOBALS['gw_test_state']['transients'][ $key ] );
+	return true;
+}
+function wp_get_theme( $stylesheet = '' ) {
+	$version = $GLOBALS['gw_test_state']['theme_versions'][ $stylesheet ] ?? '1.3.0';
+	return new class( $stylesheet, $version ) {
+		private $stylesheet;
+		private $version;
+		public function __construct( $stylesheet, $version ) {
+			$this->stylesheet = $stylesheet;
+			$this->version    = $version;
+		}
+		public function exists() {
+			return 'geowetlands' === $this->stylesheet;
+		}
+		public function get( $header ) {
+			return 'Version' === $header ? $this->version : '';
+		}
+	};
+}
+
 
