@@ -35,7 +35,6 @@ $kb_url       = home_url( '/knowledge-base/' );
 	<!-- wp:navigation-submenu {"label":"<?php esc_attr_e( 'Community', 'geowetlands' ); ?>","url":"<?php echo esc_url( home_url( '/community/' ) ); ?>","kind":"custom"} -->
 		<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'About', 'geowetlands' ); ?>","url":"<?php echo esc_url( home_url( '/about/' ) ); ?>","kind":"custom"} /-->
 		<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Work Programme', 'geowetlands' ); ?>","url":"<?php echo esc_url( home_url( '/work-programme/' ) ); ?>","kind":"custom"} /-->
-		<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Community Hub', 'geowetlands' ); ?>","url":"<?php echo esc_url( home_url( '/community/' ) ); ?>","kind":"custom"} /-->
 		<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Partners', 'geowetlands' ); ?>","url":"<?php echo esc_url( home_url( '/partners/' ) ); ?>","kind":"custom"} /-->
 		<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Projects', 'geowetlands' ); ?>","url":"<?php echo esc_url( home_url( '/projects/' ) ); ?>","kind":"custom"} /-->
 		<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Contact', 'geowetlands' ); ?>","url":"<?php echo esc_url( home_url( '/contact/' ) ); ?>","kind":"custom"} /-->

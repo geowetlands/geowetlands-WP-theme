@@ -490,7 +490,7 @@ function geowetlands_core_render_partner_meta_box( $post ) {
 				/>
 				<span><?php esc_html_e( 'Coordination Committee Member', 'geowetlands-core' ); ?></span>
 			</label>
-			<p class="description"><?php esc_html_e( 'Enable to display this partner in the Coordination Committee block on the Community Hub.', 'geowetlands-core' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Enable to display this partner in the Coordination Committee block on the Community page.', 'geowetlands-core' ); ?></p>
 		</div>
 	</div>
 	<?php

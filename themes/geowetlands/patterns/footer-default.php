@@ -58,7 +58,6 @@ $atlas_url    = (string) get_option( 'geowetlands_atlas_url', 'https://atlas.geo
 				<ul class="gw-footer-links">
 					<li><a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'About GEO Wetlands', 'geowetlands' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/work-programme/' ) ); ?>"><?php esc_html_e( 'Work Programme', 'geowetlands' ); ?></a></li>
-					<li><a href="<?php echo esc_url( home_url( '/community/' ) ); ?>"><?php esc_html_e( 'Community Hub', 'geowetlands' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/partners/' ) ); ?>"><?php esc_html_e( 'Partners Directory', 'geowetlands' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/projects/' ) ); ?>"><?php esc_html_e( 'Projects', 'geowetlands' ); ?></a></li>
 					<li><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php esc_html_e( 'Contact Secretariat', 'geowetlands' ); ?></a></li>

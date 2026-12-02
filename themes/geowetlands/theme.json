@@ -294,7 +294,7 @@
 	"customTemplates": [
 		{
 			"name": "page-community",
-			"title": "Community Hub",
+			"title": "Community",
 			"postTypes": [ "page" ]
 		},
 		{
