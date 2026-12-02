@@ -50,34 +50,35 @@ $wrapper_attributes = get_block_wrapper_attributes(
 ?>
 <div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<?php if ( 'summary' === $section || 'all' === $section ) : ?>
-		<div class="gw-single-tax-bar">
-			<span class="gw-status-pill gw-status-pill--<?php echo esc_attr( $gw_status ); ?>">
-				<?php echo esc_html( 'completed' === $gw_status ? __( 'Completed Project', 'geowetlands-core' ) : __( 'Active Project', 'geowetlands-core' ) ); ?>
-			</span>
-
-			<ul class="gw-chip-list" aria-label="<?php esc_attr_e( 'Project classifications', 'geowetlands-core' ); ?>">
-				<?php
-				$tag_groups = array(
-					'wetland_type' => $wetland_terms,
-					'region'       => $region_terms,
-					'product_type' => $product_terms,
-				);
-				foreach ( $tag_groups as $param_key => $terms_list ) :
-					if ( is_array( $terms_list ) ) :
-						foreach ( $terms_list as $term_item ) :
-							?>
-							<li>
-								<a class="gw-chip" href="<?php echo esc_url( add_query_arg( $param_key, $term_item->slug, $kb_base_url ) ); ?>">
-									<?php echo esc_html( $term_item->name ); ?>
-								</a>
-							</li>
-							<?php
-						endforeach;
-					endif;
-				endforeach;
-				?>
-			</ul>
-		</div>
+		<?php
+		$gw_tag_groups = array(
+			'wetland_type' => $wetland_terms,
+			'region'       => $region_terms,
+			'product_type' => $product_terms,
+		);
+		$gw_has_tags   = is_array( $wetland_terms ) || is_array( $region_terms ) || is_array( $product_terms );
+		?>
+		<?php if ( $gw_has_tags ) : ?>
+			<div class="gw-single-tax-bar">
+				<ul class="gw-chip-list" aria-label="<?php esc_attr_e( 'Project classifications', 'geowetlands-core' ); ?>">
+					<?php
+					foreach ( $gw_tag_groups as $param_key => $terms_list ) :
+						if ( is_array( $terms_list ) ) :
+							foreach ( $terms_list as $term_item ) :
+								?>
+								<li>
+									<a class="gw-chip" href="<?php echo esc_url( add_query_arg( $param_key, $term_item->slug, $kb_base_url ) ); ?>">
+										<?php echo esc_html( $term_item->name ); ?>
+									</a>
+								</li>
+								<?php
+							endforeach;
+						endif;
+					endforeach;
+					?>
+				</ul>
+			</div>
+		<?php endif; ?>
 
 		<aside class="gw-meta-box" aria-label="<?php esc_attr_e( 'Project metadata', 'geowetlands-core' ); ?>">
 			<div class="gw-meta-box__main">

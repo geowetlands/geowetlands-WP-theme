@@ -239,14 +239,6 @@
 			const attrs = props.attributes;
 			return [
 				el( TextControl, {
-					key: 'eyebrow',
-					label: __( 'Eyebrow Label', 'geowetlands-core' ),
-					value: attrs.eyebrow || '',
-					onChange: function ( val ) {
-						props.setAttributes( { eyebrow: val } );
-					},
-				} ),
-				el( TextControl, {
 					key: 'heading',
 					label: __( 'Main Headline', 'geowetlands-core' ),
 					value: attrs.heading || '',

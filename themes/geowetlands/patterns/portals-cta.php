@@ -23,10 +23,6 @@ $atlas_url = (string) get_option( 'geowetlands_atlas_url', 'https://atlas.geowet
 		<div class="wp-block-group gw-section-header">
 			<!-- wp:group {"layout":{"type":"default"}} -->
 			<div class="wp-block-group">
-				<!-- wp:paragraph {"className":"gw-section-header__eyebrow"} -->
-				<p class="gw-section-header__eyebrow"><?php esc_html_e( 'Interactive Geospatial Platforms', 'geowetlands' ); ?></p>
-				<!-- /wp:paragraph -->
-
 				<!-- wp:heading {"level":2,"className":"gw-section-header__title"} -->
 				<h2 class="wp-block-heading gw-section-header__title"><?php esc_html_e( 'Flagship Wetland Data Portals', 'geowetlands' ); ?></h2>
 				<!-- /wp:heading -->
@@ -45,12 +41,8 @@ $atlas_url = (string) get_option( 'geowetlands_atlas_url', 'https://atlas.geowet
 			<div class="wp-block-column">
 				<!-- wp:group {"className":"gw-portal-card","layout":{"type":"default"}} -->
 				<div class="wp-block-group gw-portal-card">
-					<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.75rem","fontWeight":"700","letterSpacing":"0.06em","textTransform":"uppercase"}},"textColor":"primary"} -->
-					<p class="has-primary-color has-text-color" style="font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase"><?php esc_html_e( 'Global Operational Platform · SDG 6.6.1', 'geowetlands' ); ?></p>
-					<!-- /wp:paragraph -->
-
-					<!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"top":"6px","bottom":"12px"}}}} -->
-					<h3 class="wp-block-heading" style="margin-top:6px;margin-bottom:12px"><?php esc_html_e( 'Global Wetland Watch', 'geowetlands' ); ?></h3>
+					<!-- wp:heading {"level":3} -->
+					<h3 class="wp-block-heading"><?php esc_html_e( 'Global Wetland Watch', 'geowetlands' ); ?></h3>
 					<!-- /wp:heading -->
 
 					<!-- wp:paragraph {"textColor":"muted"} -->
@@ -73,12 +65,8 @@ $atlas_url = (string) get_option( 'geowetlands_atlas_url', 'https://atlas.geowet
 			<div class="wp-block-column">
 				<!-- wp:group {"className":"gw-portal-card gw-portal-card--secondary","layout":{"type":"default"}} -->
 				<div class="wp-block-group gw-portal-card gw-portal-card--secondary">
-					<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.75rem","fontWeight":"700","letterSpacing":"0.06em","textTransform":"uppercase"}},"textColor":"secondary"} -->
-					<p class="has-secondary-color has-text-color" style="font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase"><?php esc_html_e( 'Interactive Map Catalog & Regional Layers', 'geowetlands' ); ?></p>
-					<!-- /wp:paragraph -->
-
-					<!-- wp:heading {"level":3,"style":{"spacing":{"margin":{"top":"6px","bottom":"12px"}}}} -->
-					<h3 class="wp-block-heading" style="margin-top:6px;margin-bottom:12px"><?php esc_html_e( 'Wetland Atlas', 'geowetlands' ); ?></h3>
+					<!-- wp:heading {"level":3} -->
+					<h3 class="wp-block-heading"><?php esc_html_e( 'Wetland Atlas', 'geowetlands' ); ?></h3>
 					<!-- /wp:heading -->
 
 					<!-- wp:paragraph {"textColor":"muted"} -->

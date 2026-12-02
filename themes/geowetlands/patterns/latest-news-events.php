@@ -21,17 +21,9 @@ $events_url = home_url( '/events/' );
 	<div class="wp-block-group alignwide">
 		<!-- wp:group {"className":"gw-section-header","layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"}} -->
 		<div class="wp-block-group gw-section-header">
-			<!-- wp:group {"layout":{"type":"default"}} -->
-			<div class="wp-block-group">
-				<!-- wp:paragraph {"className":"gw-section-header__eyebrow"} -->
-				<p class="gw-section-header__eyebrow"><?php esc_html_e( 'Community Updates & Field Perspectives', 'geowetlands' ); ?></p>
-				<!-- /wp:paragraph -->
-
-				<!-- wp:heading {"level":2,"className":"gw-section-header__title"} -->
-				<h2 class="wp-block-heading gw-section-header__title"><?php esc_html_e( 'Latest News & Blogs', 'geowetlands' ); ?></h2>
-				<!-- /wp:heading -->
-			</div>
-			<!-- /wp:group -->
+			<!-- wp:heading {"level":2,"className":"gw-section-header__title"} -->
+			<h2 class="wp-block-heading gw-section-header__title"><?php esc_html_e( 'Latest News & Blogs', 'geowetlands' ); ?></h2>
+			<!-- /wp:heading -->
 
 			<!-- wp:paragraph -->
 			<p><a class="gw-link-action" href="<?php echo esc_url( $news_url ); ?>"><?php esc_html_e( 'View all News & Blogs →', 'geowetlands' ); ?></a></p>
@@ -51,17 +43,9 @@ $events_url = home_url( '/events/' );
 	<div class="wp-block-group alignwide">
 		<!-- wp:group {"className":"gw-section-header","layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"}} -->
 		<div class="wp-block-group gw-section-header">
-			<!-- wp:group {"layout":{"type":"default"}} -->
-			<div class="wp-block-group">
-				<!-- wp:paragraph {"className":"gw-section-header__eyebrow"} -->
-				<p class="gw-section-header__eyebrow"><?php esc_html_e( 'Symposia, Workshops & Capacity Building', 'geowetlands' ); ?></p>
-				<!-- /wp:paragraph -->
-
-				<!-- wp:heading {"level":2,"className":"gw-section-header__title"} -->
-				<h2 class="wp-block-heading gw-section-header__title"><?php esc_html_e( 'Upcoming Events', 'geowetlands' ); ?></h2>
-				<!-- /wp:heading -->
-			</div>
-			<!-- /wp:group -->
+			<!-- wp:heading {"level":2,"className":"gw-section-header__title"} -->
+			<h2 class="wp-block-heading gw-section-header__title"><?php esc_html_e( 'Upcoming Events', 'geowetlands' ); ?></h2>
+			<!-- /wp:heading -->
 
 			<!-- wp:paragraph -->
 			<p><a class="gw-link-action" href="<?php echo esc_url( $events_url ); ?>"><?php esc_html_e( 'Full Events Archive →', 'geowetlands' ); ?></a></p>

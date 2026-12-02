@@ -1,9 +1,20 @@
 /*
- * GEO Wetlands Theme — "Estuary Modern" Main Stylesheet
+ * GEO Wetlands Theme — "Estuary Modern" Main Stylesheet (v1.2.0)
  *
- * Scientific-editorial visual system built on theme.json tokens, zero external fonts,
- * crisp 1px borders (#D1E3E1), subtle elevation, and WCAG 2.1 AA focus/contrast compliance.
+ * Scientific-editorial design system built on theme.json tokens:
+ * - Strict 3-size body typography scale (--gw-text-heading, --gw-text-body, --gw-text-sm)
+ * - Seamless y = 0 satellite hero bleed behind scroll-aware translucent header
+ * - Lighter atmospheric scrim preserving vivid Earth Observation imagery + WCAG AA text contrast
+ * - Sentence-case labels, 65ch prose measure, and brisk ease-out transitions
  */
+
+:root {
+	--gw-text-heading: clamp(1.375rem, 2.2vw, 1.875rem);
+	--gw-text-body: 1rem;
+	--gw-text-sm: 0.875rem;
+	--gw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+	--gw-header-height: 76px;
+}
 
 *,
 *::before,
@@ -20,6 +31,7 @@ body {
 	margin: 0;
 	background-color: var(--wp--preset--color--base, #ffffff);
 	color: var(--wp--preset--color--contrast, #102a33);
+	font-size: var(--gw-text-body);
 }
 
 /* Accessible Focus Rings across all interactive elements */
@@ -45,15 +57,43 @@ body {
 	position: sticky;
 	top: 0;
 	z-index: 90;
-	background: rgba(255, 255, 255, 0.97);
-	backdrop-filter: blur(8px);
+	background: rgba(255, 255, 255, 0.96);
+	backdrop-filter: blur(10px);
 	border-bottom: 1px solid var(--wp--preset--color--border, #d1e3e1);
+	transition: background-color 180ms var(--gw-ease), border-color 180ms var(--gw-ease), box-shadow 180ms var(--gw-ease);
+}
+
+/* On the Front Page, float a borderless frosted header over y = 0 satellite hero */
+body.home .gw-site-header {
+	position: fixed;
+	left: 0;
+	right: 0;
+	background: rgba(255, 255, 255, 0.86);
+	backdrop-filter: blur(12px);
+	border-bottom-color: rgba(255, 255, 255, 0.35);
+}
+
+body.home.admin-bar .gw-site-header {
+	top: 32px;
+}
+
+@media (max-width: 782px) {
+	body.home.admin-bar .gw-site-header {
+		top: 46px;
+	}
+}
+
+.gw-site-header.is-scrolled,
+body.home .gw-site-header.is-scrolled {
+	background: rgba(255, 255, 255, 0.97);
+	border-bottom-color: var(--wp--preset--color--border, #d1e3e1);
+	box-shadow: 0 6px 20px -12px rgba(16, 42, 51, 0.16);
 }
 
 .gw-header-inner {
 	max-width: var(--wp--style--global--wide-size, 1240px);
 	margin: 0 auto;
-	padding: 14px clamp(1.25rem, 4vw, 2.5rem);
+	padding: 13px clamp(1.25rem, 4vw, 2.5rem);
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -69,7 +109,7 @@ body {
 }
 
 .gw-brand-logo {
-	height: 46px;
+	height: 48px;
 	width: auto;
 	display: block;
 }
@@ -82,11 +122,11 @@ body {
 .gw-primary-nav .wp-block-navigation-item__content {
 	padding: 8px 14px;
 	border-radius: 6px;
-	font-size: 0.95rem;
+	font-size: var(--gw-text-body);
 	font-weight: 600;
 	color: var(--wp--preset--color--contrast, #102a33);
 	text-decoration: none;
-	transition: background-color 0.15s ease, color 0.15s ease;
+	transition: background-color 180ms var(--gw-ease), color 180ms var(--gw-ease);
 }
 
 .gw-primary-nav .wp-block-navigation-item__content:hover,
@@ -106,6 +146,7 @@ body {
 
 .gw-primary-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
 	padding: 9px 12px;
+	font-size: var(--gw-text-sm);
 	font-weight: 500;
 	border-radius: 6px;
 }
@@ -126,10 +167,10 @@ body {
 	border: 1px solid var(--wp--preset--color--border, #d1e3e1);
 	background: var(--wp--preset--color--surface, #eef6f5);
 	color: var(--wp--preset--color--contrast, #102a33);
-	font-size: 0.875rem;
+	font-size: var(--gw-text-sm);
 	font-weight: 600;
 	cursor: pointer;
-	transition: border-color 0.15s ease, background-color 0.15s ease;
+	transition: border-color 180ms var(--gw-ease), background-color 180ms var(--gw-ease);
 }
 
 .gw-search-toggle:hover {
@@ -143,7 +184,7 @@ body {
 	padding-left: 16px;
 	border-left: 1px solid var(--wp--preset--color--border, #d1e3e1);
 	opacity: 0.92;
-	transition: opacity 0.15s ease;
+	transition: opacity 180ms var(--gw-ease);
 }
 
 .gw-geogroup-link:hover {
@@ -181,18 +222,24 @@ body {
 
 .gw-search-dialog__title {
 	margin: 0;
-	font-size: 1.15rem;
+	font-size: var(--gw-text-heading);
 }
 
 .gw-search-dialog__close {
 	background: transparent;
 	border: 1px solid var(--wp--preset--color--border, #d1e3e1);
 	border-radius: 6px;
-	padding: 5px 10px;
-	font-size: 0.85rem;
+	padding: 6px 12px;
+	font-size: var(--gw-text-sm);
 	font-weight: 600;
 	color: var(--wp--preset--color--muted, #4a6670);
 	cursor: pointer;
+	transition: border-color 180ms var(--gw-ease), color 180ms var(--gw-ease);
+}
+
+.gw-search-dialog__close:hover {
+	border-color: var(--wp--preset--color--primary, #0d7a6d);
+	color: var(--wp--preset--color--contrast, #102a33);
 }
 
 .gw-search-dialog__form {
@@ -205,7 +252,7 @@ body {
 	padding: 12px 14px;
 	border: 1px solid var(--wp--preset--color--border, #d1e3e1);
 	border-radius: 8px;
-	font-size: 1rem;
+	font-size: var(--gw-text-body);
 }
 
 .gw-search-dialog__links {
@@ -214,19 +261,23 @@ body {
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 8px;
-	font-size: 0.85rem;
+	font-size: var(--gw-text-sm);
 	color: var(--wp--preset--color--muted, #4a6670);
 }
 
 /* ==========================================================================
-   Hero Search Banner ("Estuary Modern" Scientific Editorial Hero)
+   Hero Search Banner (Architectural Scale + Lighter Satellite Scrim)
    ========================================================================== */
 .gw-hero {
 	position: relative;
 	background: linear-gradient(165deg, #0a3542 0%, #0b5258 55%, #0d7a6d 100%);
 	color: #ffffff;
 	overflow: hidden;
-	padding: clamp(3.5rem, 7vw, 5.75rem) clamp(1.25rem, 4vw, 2.5rem);
+	padding: clamp(4rem, 7.5vw, 6.25rem) clamp(1.25rem, 4vw, 2.5rem);
+}
+
+body.home .gw-hero {
+	padding-top: calc(var(--gw-header-height) + clamp(3.75rem, 7vw, 5.75rem));
 }
 
 /* Subtle topographic bathymetry contour rings when no satellite imagery is set */
@@ -234,14 +285,18 @@ body {
 	content: "";
 	position: absolute;
 	inset: 0;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='500' viewBox='0 0 900 500' fill='none'%3E%3Cpath d='M-80 390 C 160 300, 320 460, 560 350 C 730 270, 820 330, 980 250' stroke='rgba(255,255,255,0.07)' stroke-width='1.5'/%3E%3Cpath d='M-80 320 C 180 220, 340 390, 590 280 C 760 200, 840 260, 980 180' stroke='rgba(255,255,255,0.06)' stroke-width='1.5'/%3E%3Cpath d='M-80 240 C 200 150, 380 310, 620 200 C 780 130, 860 180, 980 110' stroke='rgba(255,255,255,0.05)' stroke-width='1.5'/%3E%3C/svg%3E");
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='500' viewBox='0 0 900 500' fill='none'%3E%3Cpath d='M-80 390 C 160 300, 320 460, 560 350 C 730 270, 820 330, 980 250' stroke='rgba(255,255,255,0.08)' stroke-width='1.5'/%3E%3Cpath d='M-80 320 C 180 220, 340 390, 590 280 C 760 200, 840 260, 980 180' stroke='rgba(255,255,255,0.06)' stroke-width='1.5'/%3E%3Cpath d='M-80 240 C 200 150, 380 310, 620 200 C 780 130, 860 180, 980 110' stroke='rgba(255,255,255,0.05)' stroke-width='1.5'/%3E%3C/svg%3E");
 	background-size: cover;
 	background-position: center;
 	pointer-events: none;
 }
 
 .gw-hero--has-imagery {
-	padding-bottom: clamp(4.75rem, 8vw, 6.5rem);
+	min-height: clamp(540px, 72vh, 720px);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding-bottom: clamp(5rem, 8.5vw, 6.75rem);
 }
 
 .gw-hero__slides {
@@ -255,7 +310,7 @@ body {
 	position: absolute;
 	inset: 0;
 	opacity: 0;
-	transition: opacity 1.6s ease-in-out;
+	transition: opacity 1.5s var(--gw-ease);
 	will-change: opacity;
 }
 
@@ -271,68 +326,64 @@ body {
 	display: block;
 }
 
-/* Atmospheric dark teal scrim ensuring WCAG AA readability over bright satellite clouds/water */
+/* Lighter atmospheric teal scrim letting satellite imagery shine while preserving WCAG AA text contrast */
 .gw-hero__scrim {
 	position: absolute;
 	inset: 0;
-	background: linear-gradient(
-		180deg,
-		rgba(8, 30, 38, 0.72) 0%,
-		rgba(10, 48, 59, 0.58) 50%,
-		rgba(8, 30, 38, 0.80) 100%
-	);
+	background:
+		radial-gradient(ellipse 78% 66% at 50% 48%, rgba(7, 27, 34, 0.36) 0%, rgba(7, 27, 34, 0.12) 72%, rgba(7, 27, 34, 0.28) 100%),
+		linear-gradient(
+			180deg,
+			rgba(8, 30, 38, 0.38) 0%,
+			rgba(10, 44, 54, 0.24) 48%,
+			rgba(8, 28, 36, 0.56) 100%
+		);
 }
 
 .gw-hero__inner {
 	position: relative;
 	z-index: 2;
-	max-width: 880px;
+	max-width: 960px;
+	width: 100%;
 	margin: 0 auto;
 	text-align: center;
 }
 
-.gw-hero__eyebrow {
-	margin: 0 0 12px;
-	font-size: 0.8125rem;
-	font-weight: 700;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: #b8ece5;
-}
-
 .gw-hero__title {
 	margin: 0 0 18px;
-	font-size: clamp(2.1rem, 4.5vw, 3.15rem);
-	line-height: 1.15;
-	letter-spacing: -0.022em;
+	font-size: clamp(2.35rem, 5vw, 3.75rem);
+	line-height: 1.08;
+	letter-spacing: -0.028em;
 	color: #ffffff;
-	text-shadow: 0 2px 16px rgba(6, 22, 28, 0.35);
+	text-shadow: 0 2px 22px rgba(4, 18, 24, 0.52), 0 1px 4px rgba(4, 18, 24, 0.45);
 }
 
 .gw-hero__lead {
 	margin: 0 auto 30px;
-	max-width: 690px;
-	font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+	max-width: 60ch;
+	font-size: var(--gw-text-body);
 	line-height: 1.6;
-	color: #eaf7f5;
+	font-weight: 500;
+	color: #ffffff;
+	text-shadow: 0 1px 14px rgba(4, 18, 24, 0.58);
 }
 
 .gw-hero__search {
 	display: flex;
 	gap: 8px;
-	max-width: 700px;
+	max-width: 720px;
 	margin: 0 auto 22px;
 	background: #ffffff;
 	padding: 6px;
 	border-radius: 12px;
-	box-shadow: 0 18px 38px -12px rgba(6, 26, 33, 0.48);
+	box-shadow: 0 18px 38px -10px rgba(6, 26, 33, 0.42);
 }
 
 .gw-hero__search-input {
 	flex: 1;
 	border: 0;
 	padding: 12px 16px;
-	font-size: 1rem;
+	font-size: var(--gw-text-body);
 	color: #102a33;
 	border-radius: 8px;
 	min-width: 0;
@@ -348,10 +399,10 @@ body {
 	border: 0;
 	border-radius: 8px;
 	padding: 12px 24px;
-	font-size: 0.95rem;
+	font-size: var(--gw-text-body);
 	font-weight: 700;
 	cursor: pointer;
-	transition: background-color 0.15s ease;
+	transition: background-color 180ms var(--gw-ease), transform 180ms var(--gw-ease);
 }
 
 .gw-hero__search-btn:hover,
@@ -365,37 +416,40 @@ body {
 	justify-content: center;
 	align-items: center;
 	gap: 8px;
-	font-size: 0.875rem;
-	color: #e0f5f2;
+	font-size: var(--gw-text-sm);
+	color: #ffffff;
+	text-shadow: 0 1px 8px rgba(4, 18, 24, 0.55);
 }
 
 .gw-hero__quick-pill {
 	display: inline-flex;
 	align-items: center;
-	padding: 5px 13px;
+	padding: 6px 14px;
 	border-radius: 999px;
-	background: rgba(10, 38, 48, 0.42);
-	backdrop-filter: blur(4px);
-	border: 1px solid rgba(255, 255, 255, 0.34);
+	background: rgba(8, 28, 36, 0.52);
+	backdrop-filter: blur(6px);
+	border: 1px solid rgba(255, 255, 255, 0.36);
 	color: #ffffff;
+	font-size: var(--gw-text-sm);
 	font-weight: 600;
 	text-decoration: none;
-	transition: background-color 0.15s ease, border-color 0.15s ease;
+	text-shadow: none;
+	transition: background-color 180ms var(--gw-ease), border-color 180ms var(--gw-ease);
 }
 
 .gw-hero__quick-pill:hover,
 .gw-hero__quick-pill:focus-visible {
-	background: rgba(255, 255, 255, 0.24);
+	background: rgba(8, 28, 36, 0.76);
 	border-color: #ffffff;
 	color: #ffffff;
 }
 
-/* Bottom Controls & Satellite Credit Bar */
+/* Bottom Controls & Satellite Credit Bar (all >= 14px / 0.875rem) */
 .gw-hero__controls-bar {
 	position: absolute;
 	left: 0;
 	right: 0;
-	bottom: 14px;
+	bottom: 16px;
 	z-index: 3;
 	max-width: var(--wp--style--global--wide-size, 1240px);
 	margin: 0 auto;
@@ -411,23 +465,24 @@ body {
 	display: inline-flex;
 	align-items: center;
 	gap: 10px;
-	padding: 5px 12px;
+	padding: 6px 14px;
 	border-radius: 999px;
-	background: rgba(8, 28, 36, 0.56);
-	backdrop-filter: blur(6px);
-	border: 1px solid rgba(255, 255, 255, 0.2);
+	background: rgba(8, 28, 36, 0.62);
+	backdrop-filter: blur(8px);
+	border: 1px solid rgba(255, 255, 255, 0.24);
 }
 
 .gw-hero__pause-btn {
 	background: transparent;
 	border: 0;
 	color: #ffffff;
-	font-size: 0.72rem;
+	font-size: var(--gw-text-sm);
 	line-height: 1;
-	padding: 3px 5px;
+	padding: 2px 4px;
 	border-radius: 4px;
 	cursor: pointer;
-	opacity: 0.9;
+	opacity: 0.92;
+	transition: opacity 180ms var(--gw-ease);
 }
 
 .gw-hero__pause-btn:hover,
@@ -439,7 +494,7 @@ body {
 .gw-hero__dots {
 	display: inline-flex;
 	align-items: center;
-	gap: 7px;
+	gap: 8px;
 }
 
 .gw-hero__dot {
@@ -447,14 +502,14 @@ body {
 	height: 9px;
 	padding: 0;
 	border-radius: 999px;
-	border: 1px solid rgba(255, 255, 255, 0.75);
-	background: rgba(255, 255, 255, 0.25);
+	border: 1px solid rgba(255, 255, 255, 0.8);
+	background: rgba(255, 255, 255, 0.28);
 	cursor: pointer;
-	transition: width 0.2s ease, background-color 0.2s ease;
+	transition: width 200ms var(--gw-ease), background-color 200ms var(--gw-ease);
 }
 
 .gw-hero__dot.is-active {
-	width: 22px;
+	width: 24px;
 	background: #ffffff;
 	border-color: #ffffff;
 }
@@ -463,14 +518,14 @@ body {
 	margin: 0 0 0 auto;
 	display: inline-flex;
 	align-items: center;
-	gap: 6px;
-	padding: 5px 12px;
+	gap: 7px;
+	padding: 6px 14px;
 	border-radius: 999px;
-	background: rgba(8, 28, 36, 0.56);
-	backdrop-filter: blur(6px);
-	border: 1px solid rgba(255, 255, 255, 0.18);
-	color: #e6f5f3;
-	font-size: 0.75rem;
+	background: rgba(8, 28, 36, 0.62);
+	backdrop-filter: blur(8px);
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	color: #f0faf8;
+	font-size: var(--gw-text-sm);
 	font-weight: 500;
 	line-height: 1.3;
 	max-width: 100%;
@@ -480,17 +535,11 @@ body {
 	display: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.gw-hero__slide {
-		transition: none;
-	}
-}
-
 /* ==========================================================================
-   Geospatial Data Portals 2-Card Showcase & Editorial Sections
+   Geospatial Data Portals Showcase & Editorial Sections
    ========================================================================== */
 .gw-section {
-	padding: clamp(3rem, 6vw, 4.75rem) 0;
+	padding: clamp(3.25rem, 6vw, 5rem) 0;
 }
 
 .gw-section--surface {
@@ -505,25 +554,20 @@ body {
 	align-items: flex-end;
 	gap: 20px;
 	flex-wrap: wrap;
-	margin-bottom: 28px;
-}
-
-.gw-section-header__eyebrow {
-	margin: 0 0 6px;
-	font-size: 0.78rem;
-	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: 0.08em;
-	color: var(--wp--preset--color--primary, #0d7a6d);
+	margin-bottom: 32px;
 }
 
 .gw-section-header__title {
 	margin: 0;
+	font-size: var(--gw-text-heading);
+	line-height: 1.2;
+	letter-spacing: -0.022em;
 }
 
 .gw-section-header__sub {
-	margin: 8px 0 0;
-	max-width: 660px;
+	margin: 10px 0 0;
+	max-width: 62ch;
+	font-size: var(--gw-text-body);
 	color: var(--wp--preset--color--muted, #4a6670);
 }
 
@@ -535,12 +579,12 @@ body {
 	height: 100%;
 	display: flex;
 	flex-direction: column;
-	transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+	transition: border-color 180ms var(--gw-ease), box-shadow 180ms var(--gw-ease), transform 180ms var(--gw-ease);
 }
 
 .gw-portal-card:hover {
 	border-color: var(--wp--preset--color--primary, #0d7a6d);
-	box-shadow: 0 14px 32px -10px rgba(16, 42, 51, 0.14);
+	box-shadow: 0 14px 32px -10px rgba(16, 42, 51, 0.12);
 	transform: translateY(-2px);
 }
 
@@ -548,13 +592,33 @@ body {
 	border-color: var(--wp--preset--color--secondary, #0059a5);
 }
 
+.gw-portal-card h3 {
+	font-size: var(--gw-text-heading);
+	margin: 0 0 12px;
+}
+
+.gw-portal-card p {
+	font-size: var(--gw-text-body);
+	max-width: 58ch;
+}
+
 /* ==========================================================================
-   Page Headers, Archive Grids, Single Prose & Contact Layout
+   Page Headers, Editorial Archive Lists, Prose & Contact Layout
    ========================================================================== */
 .gw-page-banner {
 	background-color: var(--wp--preset--color--surface, #eef6f5);
 	border-bottom: 1px solid var(--wp--preset--color--border, #d1e3e1);
 	padding: clamp(2.5rem, 5vw, 3.75rem) clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.gw-page-banner h1 {
+	margin: 0;
+}
+
+.gw-page-banner p {
+	margin: 10px 0 0;
+	max-width: 65ch;
+	font-size: var(--gw-text-body);
 }
 
 .gw-archive-card {
@@ -565,35 +629,41 @@ body {
 	height: 100%;
 	display: flex;
 	flex-direction: column;
-	transition: border-color 0.16s ease, box-shadow 0.16s ease;
+	gap: 10px;
+	transition: border-color 180ms var(--gw-ease), box-shadow 180ms var(--gw-ease);
 }
 
 .gw-archive-card:hover {
 	border-color: var(--wp--preset--color--primary, #0d7a6d);
-	box-shadow: 0 10px 24px -8px rgba(16, 42, 51, 0.12);
+	box-shadow: 0 10px 24px -8px rgba(16, 42, 51, 0.10);
 }
 
 .gw-archive-card .wp-block-post-featured-image {
-	margin-bottom: 16px;
+	margin-bottom: 6px;
 }
 
 .gw-archive-card--partner .wp-block-post-featured-image img {
-	max-height: 64px;
+	max-height: 60px;
 	width: auto;
 	object-fit: contain;
 }
 
 .gw-prose p,
 .gw-prose li {
+	font-size: var(--gw-text-body);
 	line-height: 1.72;
+	max-width: 65ch;
 }
 
 .gw-prose h2 {
+	font-size: var(--gw-text-heading);
 	margin-top: 2.2em;
 	margin-bottom: 0.65em;
 }
 
 .gw-prose h3 {
+	font-size: var(--gw-text-body);
+	font-weight: 700;
 	margin-top: 1.75em;
 	margin-bottom: 0.5em;
 }
@@ -603,6 +673,23 @@ body {
 	border: 1px solid var(--wp--preset--color--border, #d1e3e1);
 	border-radius: 12px;
 	padding: 28px;
+}
+
+/* Editorial Pillar & Task Stream Dividers (whitespace + 1px rules instead of repetitive card cages) */
+.gw-editorial-pillar {
+	border-top: 2px solid var(--wp--preset--color--primary, #0d7a6d);
+	padding-top: 18px;
+}
+
+.gw-editorial-pillar h3 {
+	font-size: var(--gw-text-body);
+	font-weight: 700;
+	margin: 0 0 8px;
+}
+
+.gw-editorial-pillar p {
+	font-size: var(--gw-text-body);
+	margin: 0;
 }
 
 /* ==========================================================================
@@ -639,7 +726,7 @@ body {
 
 .gw-footer-desc {
 	margin: 0 0 18px;
-	font-size: 0.925rem;
+	font-size: var(--gw-text-sm);
 	line-height: 1.6;
 	color: #b9cfcc;
 	max-width: 340px;
@@ -647,10 +734,8 @@ body {
 
 .gw-footer-heading {
 	margin: 0 0 14px;
-	font-size: 0.85rem;
+	font-size: var(--gw-text-body);
 	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: 0.07em;
 	color: #ffffff;
 }
 
@@ -666,7 +751,8 @@ body {
 .gw-footer-links a {
 	color: #cde0dd;
 	text-decoration: none;
-	font-size: 0.925rem;
+	font-size: var(--gw-text-sm);
+	transition: color 180ms var(--gw-ease);
 }
 
 .gw-footer-links a:hover,
@@ -682,7 +768,7 @@ body {
 	align-items: center;
 	flex-wrap: wrap;
 	gap: 16px;
-	font-size: 0.85rem;
+	font-size: var(--gw-text-sm);
 	color: #9cb6b3;
 }
 
@@ -700,6 +786,17 @@ body {
 .gw-footer-legal a:hover {
 	color: #ffffff;
 	text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
 }
 
 /* Responsive Header & Footer Adjustments */

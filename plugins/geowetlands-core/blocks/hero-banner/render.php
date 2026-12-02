@@ -2,7 +2,7 @@
 /**
  * Server-side render for `geowetlands/hero-banner`.
  *
- * Displays the GEO Wetlands landing page hero banner with:
+ * Displays the GEO Wetlands landing page hero banner starting directly with <h1>:
  * - Rotating background satellite imagery from Pages -> Home (`_gw_hero_gallery_ids`)
  * - Automatic fallback to the Home page's Featured Image if set
  * - Automatic fallback to the Estuary Modern teal & contour wave background if neither is set
@@ -17,15 +17,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$gw_eyebrow     = isset( $attributes['eyebrow'] ) && '' !== trim( (string) $attributes['eyebrow'] )
-	? sanitize_text_field( (string) $attributes['eyebrow'] )
-	: __( 'Group on Earth Observations · Global Wetlands Initiative', 'geowetlands-core' );
 $gw_heading     = isset( $attributes['heading'] ) && '' !== trim( (string) $attributes['heading'] )
 	? sanitize_text_field( (string) $attributes['heading'] )
-	: __( 'Earth Observation Knowledge & Open Data for the World’s Wetlands', 'geowetlands-core' );
+	: __( 'Earth Observation Knowledge for the World’s Wetlands', 'geowetlands-core' );
 $gw_lead        = isset( $attributes['lead'] ) && '' !== trim( (string) $attributes['lead'] )
 	? sanitize_text_field( (string) $attributes['lead'] )
-	: __( 'Connecting space agencies, researchers, policy conventions, and national focal points with validated geospatial datasets, monitoring methodologies, and open-source wetland tools.', 'geowetlands-core' );
+	: __( 'Open geospatial datasets, validated monitoring methodologies, and tools connecting space agencies, researchers, and wetland policy worldwide.', 'geowetlands-core' );
 $gw_placeholder = isset( $attributes['searchPlaceholder'] ) && '' !== trim( (string) $attributes['searchPlaceholder'] )
 	? sanitize_text_field( (string) $attributes['searchPlaceholder'] )
 	: __( 'Search datasets, methodologies, mangroves, peatlands, SDG 6.6.1…', 'geowetlands-core' );
@@ -133,7 +130,6 @@ $gw_first_caption      = $gw_has_imagery ? $gw_slides[0]['caption'] : '';
 	<?php endif; ?>
 
 	<div class="gw-hero__inner">
-		<p class="gw-hero__eyebrow"><?php echo esc_html( $gw_eyebrow ); ?></p>
 		<h1 id="gw-hero-heading" class="gw-hero__title">
 			<?php echo esc_html( $gw_heading ); ?>
 		</h1>

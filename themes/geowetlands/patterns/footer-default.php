@@ -45,7 +45,7 @@ $atlas_url    = (string) get_option( 'geowetlands_atlas_url', 'https://atlas.geo
 				>
 					<img
 						src="<?php echo esc_url( $geogroup_url ); ?>"
-						alt="<?php esc_attr_e( 'GEO — Group on Earth Observations', 'geowetlands' ); ?>"
+						alt="<?php esc_attr_e( 'GEO: Group on Earth Observations', 'geowetlands' ); ?>"
 						width="105"
 						height="36"
 						loading="lazy"

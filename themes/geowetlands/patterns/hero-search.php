@@ -24,12 +24,11 @@ $gw_kb_url = home_url( '/knowledge-base/' );
 <!-- wp:html -->
 <section class="gw-hero" aria-labelledby="gw-hero-heading">
 	<div class="gw-hero__inner">
-		<p class="gw-hero__eyebrow"><?php esc_html_e( 'Group on Earth Observations · Global Wetlands Initiative', 'geowetlands' ); ?></p>
 		<h1 id="gw-hero-heading" class="gw-hero__title">
-			<?php esc_html_e( 'Earth Observation Knowledge & Open Data for the World’s Wetlands', 'geowetlands' ); ?>
+			<?php esc_html_e( 'Earth Observation Knowledge for the World’s Wetlands', 'geowetlands' ); ?>
 		</h1>
 		<p class="gw-hero__lead">
-			<?php esc_html_e( 'Connecting space agencies, researchers, policy conventions, and national focal points with validated geospatial datasets, monitoring methodologies, and open-source wetland tools.', 'geowetlands' ); ?>
+			<?php esc_html_e( 'Open geospatial datasets, validated monitoring methodologies, and tools connecting space agencies, researchers, and wetland policy worldwide.', 'geowetlands' ); ?>
 		</p>
 
 		<form class="gw-hero__search" role="search" method="get" action="<?php echo esc_url( $gw_kb_url ); ?>">

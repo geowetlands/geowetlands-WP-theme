@@ -13,23 +13,31 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$past_limit      = isset( $attributes['pastLimit'] ) ? max( 4, min( 50, absint( $attributes['pastLimit'] ) ) ) : 24;
-$upcoming_events = geowetlands_core_query_events_by_scope( 'upcoming', 50 );
-$past_events     = geowetlands_core_query_events_by_scope( 'past', $past_limit );
+$gw_past_limit      = isset( $attributes['pastLimit'] ) ? max( 4, min( 50, absint( $attributes['pastLimit'] ) ) ) : 24;
+$gw_upcoming_events = geowetlands_core_query_events_by_scope( 'upcoming', 50 );
+$gw_past_events     = geowetlands_core_query_events_by_scope( 'past', $gw_past_limit );
 
-$wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'gw-events-archive' ) );
+$gw_wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'gw-events-archive' ) );
 ?>
-<div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+<div <?php echo $gw_wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 	<section class="gw-events-archive__section" aria-labelledby="gw-upcoming-events-heading">
 		<div class="gw-events-archive__header">
 			<h2 id="gw-upcoming-events-heading"><?php esc_html_e( 'Upcoming Events', 'geowetlands-core' ); ?></h2>
-			<span class="gw-count-pill"><?php echo esc_html( (string) count( $upcoming_events ) ); ?></span>
+			<span class="gw-count-num">
+				<?php
+				printf(
+					/* translators: %d: count of upcoming events */
+					esc_html( _n( '(%d event)', '(%d events)', count( $gw_upcoming_events ), 'geowetlands-core' ) ),
+					count( $gw_upcoming_events )
+				);
+				?>
+			</span>
 		</div>
 
-		<?php if ( ! empty( $upcoming_events ) ) : ?>
+		<?php if ( ! empty( $gw_upcoming_events ) ) : ?>
 			<div class="gw-events-list">
-				<?php foreach ( $upcoming_events as $event_post ) : ?>
-					<?php echo geowetlands_core_render_event_card_html( $event_post, false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php foreach ( $gw_upcoming_events as $gw_event_post ) : ?>
+					<?php echo geowetlands_core_render_event_card_html( $gw_event_post, false ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php endforeach; ?>
 			</div>
 		<?php else : ?>
@@ -42,13 +50,21 @@ $wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'gw-events
 	<section class="gw-events-archive__section gw-events-archive__section--past" aria-labelledby="gw-past-events-heading">
 		<div class="gw-events-archive__header">
 			<h2 id="gw-past-events-heading"><?php esc_html_e( 'Past Events & Workshops', 'geowetlands-core' ); ?></h2>
-			<span class="gw-count-pill gw-count-pill--muted"><?php echo esc_html( (string) count( $past_events ) ); ?></span>
+			<span class="gw-count-num">
+				<?php
+				printf(
+					/* translators: %d: count of past events */
+					esc_html( _n( '(%d event)', '(%d events)', count( $gw_past_events ), 'geowetlands-core' ) ),
+					count( $gw_past_events )
+				);
+				?>
+			</span>
 		</div>
 
-		<?php if ( ! empty( $past_events ) ) : ?>
+		<?php if ( ! empty( $gw_past_events ) ) : ?>
 			<div class="gw-events-list">
-				<?php foreach ( $past_events as $event_post ) : ?>
-					<?php echo geowetlands_core_render_event_card_html( $event_post, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php foreach ( $gw_past_events as $gw_event_post ) : ?>
+					<?php echo geowetlands_core_render_event_card_html( $gw_event_post, true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 				<?php endforeach; ?>
 			</div>
 		<?php else : ?>

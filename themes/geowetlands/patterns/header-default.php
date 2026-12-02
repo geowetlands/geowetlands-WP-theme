@@ -24,7 +24,7 @@ $kb_url       = home_url( '/knowledge-base/' );
 			<img
 				class="gw-brand-logo"
 				src="<?php echo esc_url( $logo_url ); ?>"
-				alt="<?php esc_attr_e( 'GEO Wetlands — Home', 'geowetlands' ); ?>"
+				alt="<?php esc_attr_e( 'GEO Wetlands Home', 'geowetlands' ); ?>"
 				width="172"
 				height="71"
 			/>
@@ -71,12 +71,12 @@ $kb_url       = home_url( '/knowledge-base/' );
 				href="https://www.earthobservations.org"
 				target="_blank"
 				rel="noopener noreferrer"
-				aria-label="<?php esc_attr_e( 'Group on Earth Observations (GEO) — opens external site', 'geowetlands' ); ?>"
+				aria-label="<?php esc_attr_e( 'Group on Earth Observations (GEO), opens external site', 'geowetlands' ); ?>"
 			>
 				<img
 					class="gw-geogroup-logo"
 					src="<?php echo esc_url( $geogroup_url ); ?>"
-					alt="<?php esc_attr_e( 'GEO — Group on Earth Observations', 'geowetlands' ); ?>"
+					alt="<?php esc_attr_e( 'GEO: Group on Earth Observations', 'geowetlands' ); ?>"
 					width="115"
 					height="40"
 				/>

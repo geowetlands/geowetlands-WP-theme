@@ -183,15 +183,13 @@ $wrapper_attributes = get_block_wrapper_attributes(
 								?>
 								<a class="gw-mini-card" href="<?php echo esc_url( get_permalink( $project_post ) ); ?>">
 									<span class="gw-mini-card__content">
-										<span class="gw-mini-card__badges">
-											<span class="gw-status-pill gw-status-pill--<?php echo 'completed' === $gw_status ? 'completed' : 'active'; ?>">
-												<?php echo esc_html( 'completed' === $gw_status ? __( 'Completed', 'geowetlands-core' ) : __( 'Active', 'geowetlands-core' ) ); ?>
-											</span>
-											<?php if ( '' !== $timeframe ) : ?>
-												<span class="gw-mini-card__time"><?php echo esc_html( $timeframe ); ?></span>
-											<?php endif; ?>
-										</span>
 										<strong class="gw-mini-card__title"><?php echo esc_html( get_the_title( $project_post ) ); ?></strong>
+										<span class="gw-mini-card__sub">
+											<?php
+											$gw_status_label = 'completed' === $gw_status ? __( 'Completed', 'geowetlands-core' ) : __( 'Active', 'geowetlands-core' );
+											echo esc_html( '' !== $timeframe ? $gw_status_label . ' · ' . $timeframe : $gw_status_label );
+											?>
+										</span>
 									</span>
 								</a>
 							<?php endforeach; ?>

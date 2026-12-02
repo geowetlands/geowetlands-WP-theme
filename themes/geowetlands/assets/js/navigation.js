@@ -1,11 +1,35 @@
 /**
- * Accessible Header Search Modal controller for GEO Wetlands theme.
+ * Accessible Header Search Modal & Scroll-Aware Header Controller for GEO Wetlands.
  *
- * Uses native HTML `<dialog>` with focus management, Escape key support,
- * and outside-backdrop click dismissal.
+ * - Manages native HTML `<dialog>` search modal with focus & Escape handling.
+ * - Toggles `.is-scrolled` on `.gw-site-header` so hero-led pages bleed cleanly
+ *   to `y = 0` while keeping crisp surface separation when scrolled.
  */
 ( function () {
 	'use strict';
+
+	function initHeaderScrollState() {
+		const header = document.querySelector( '.gw-site-header' );
+		if ( ! header ) {
+			return;
+		}
+
+		let ticking = false;
+		const update = function () {
+			header.classList.toggle( 'is-scrolled', window.scrollY > 24 );
+			ticking = false;
+		};
+
+		const onScroll = function () {
+			if ( ! ticking ) {
+				window.requestAnimationFrame( update );
+				ticking = true;
+			}
+		};
+
+		update();
+		window.addEventListener( 'scroll', onScroll, { passive: true } );
+	}
 
 	function initSearchModal() {
 		const dialog = document.getElementById( 'gw-search-dialog' );
@@ -75,9 +99,14 @@
 		} );
 	}
 
-	if ( document.readyState === 'loading' ) {
-		document.addEventListener( 'DOMContentLoaded', initSearchModal );
-	} else {
+	function init() {
+		initHeaderScrollState();
 		initSearchModal();
+	}
+
+	if ( document.readyState === 'loading' ) {
+		document.addEventListener( 'DOMContentLoaded', init );
+	} else {
+		init();
 	}
 }() );

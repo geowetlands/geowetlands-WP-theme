@@ -2,7 +2,8 @@
 /**
  * Server-side render for `geowetlands/latest-posts`.
  *
- * Queries recent `post` items with News / Blog category badges.
+ * Queries recent `post` items in an asymmetric editorial layout (1 lead feature
+ * paired with 2 stacked articles) using crisp typographic News / Blog metadata.
  *
  * @var array<string, mixed> $attributes Block attributes.
  *
@@ -13,69 +14,73 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$posts_to_show = isset( $attributes['postsToShow'] ) ? max( 1, min( 9, absint( $attributes['postsToShow'] ) ) ) : 3;
+$gw_posts_to_show = isset( $attributes['postsToShow'] ) ? max( 1, min( 9, absint( $attributes['postsToShow'] ) ) ) : 3;
 
-$recent_posts = get_posts(
+$gw_recent_posts = get_posts(
 	array(
 		'post_type'      => 'post',
 		'post_status'    => 'publish',
-		'posts_per_page' => $posts_to_show,
+		'posts_per_page' => $gw_posts_to_show,
 		'orderby'        => 'date',
 		'order'          => 'DESC',
 	)
 );
 
-$wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'gw-latest-posts' ) );
+$gw_wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'gw-latest-posts' ) );
 ?>
-<div <?php echo $wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-	<?php if ( ! empty( $recent_posts ) ) : ?>
+<div <?php echo $gw_wrapper_attributes; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+	<?php if ( ! empty( $gw_recent_posts ) ) : ?>
 		<div class="gw-news-grid">
-			<?php foreach ( $recent_posts as $post_item ) : ?>
+			<?php foreach ( $gw_recent_posts as $gw_idx => $gw_post_item ) : ?>
 				<?php
-				$categories  = get_the_category( $post_item->ID );
-				$primary_cat = ! empty( $categories ) ? $categories[0] : null;
-				$cat_slug    = $primary_cat ? $primary_cat->slug : 'news';
-				$cat_name    = $primary_cat ? $primary_cat->name : __( 'News', 'geowetlands-core' );
-				$raw_excerpt = has_excerpt( $post_item ) ? $post_item->post_excerpt : wp_strip_all_tags( $post_item->post_content );
-				$excerpt     = wp_trim_words( $raw_excerpt, 24, '…' );
-				$thumb_html  = get_the_post_thumbnail(
-					$post_item,
-					'medium_large',
-					array(
-						'class'   => 'gw-news-card__img',
-						'loading' => 'lazy',
+				$gw_is_lead   = 0 === $gw_idx;
+				$gw_cats      = get_the_category( $gw_post_item->ID );
+				$gw_first_cat = ! empty( $gw_cats ) ? $gw_cats[0] : null;
+				$gw_cat_slug  = $gw_first_cat ? $gw_first_cat->slug : 'news';
+				$gw_cat_name  = $gw_first_cat ? $gw_first_cat->name : __( 'News', 'geowetlands-core' );
+				$gw_raw_exc   = has_excerpt( $gw_post_item ) ? $gw_post_item->post_excerpt : wp_strip_all_tags( $gw_post_item->post_content );
+				$gw_excerpt   = wp_trim_words( $gw_raw_exc, $gw_is_lead ? 34 : 22, '…' );
+				$gw_thumb     = $gw_is_lead
+					? get_the_post_thumbnail(
+						$gw_post_item,
+						'large',
+						array(
+							'class'   => 'gw-news-card__img',
+							'loading' => 'lazy',
+						)
 					)
-				);
+					: '';
 				?>
-				<article class="gw-news-card">
-					<?php if ( '' !== $thumb_html ) : ?>
-						<a class="gw-news-card__media" href="<?php echo esc_url( get_permalink( $post_item ) ); ?>" tabindex="-1" aria-hidden="true">
-							<?php echo wp_kses_post( $thumb_html ); ?>
+				<article class="gw-news-card<?php echo $gw_is_lead ? ' gw-news-card--lead' : ''; ?>">
+					<?php if ( '' !== $gw_thumb ) : ?>
+						<a class="gw-news-card__media" href="<?php echo esc_url( get_permalink( $gw_post_item ) ); ?>" tabindex="-1" aria-hidden="true">
+							<?php echo wp_kses_post( $gw_thumb ); ?>
 						</a>
 					<?php endif; ?>
 
 					<div class="gw-news-card__body">
-						<div class="gw-news-card__meta">
-							<span class="gw-badge gw-badge--cat gw-badge--cat-<?php echo esc_attr( $cat_slug ); ?>">
-								<?php echo esc_html( $cat_name ); ?>
+						<div class="gw-meta-line">
+							<span class="gw-meta-line__strong<?php echo 'blog' === $gw_cat_slug ? ' gw-meta-line__strong--secondary' : ''; ?>">
+								<?php echo esc_html( $gw_cat_name ); ?>
 							</span>
-							<time class="gw-news-card__date" datetime="<?php echo esc_attr( get_the_date( 'c', $post_item ) ); ?>">
-								<?php echo esc_html( get_the_date( 'j M Y', $post_item ) ); ?>
+							<span aria-hidden="true">·</span>
+							<time datetime="<?php echo esc_attr( get_the_date( 'c', $gw_post_item ) ); ?>">
+								<?php echo esc_html( get_the_date( 'j M Y', $gw_post_item ) ); ?>
 							</time>
 						</div>
 
 						<h3 class="gw-news-card__title">
-							<a href="<?php echo esc_url( get_permalink( $post_item ) ); ?>">
-								<?php echo esc_html( get_the_title( $post_item ) ); ?>
+							<a href="<?php echo esc_url( get_permalink( $gw_post_item ) ); ?>">
+								<?php echo esc_html( get_the_title( $gw_post_item ) ); ?>
 							</a>
 						</h3>
 
-						<?php if ( '' !== $excerpt ) : ?>
-							<p class="gw-news-card__excerpt"><?php echo esc_html( $excerpt ); ?></p>
+						<?php if ( '' !== $gw_excerpt ) : ?>
+							<p class="gw-news-card__excerpt"><?php echo esc_html( $gw_excerpt ); ?></p>
 						<?php endif; ?>
 
 						<div class="gw-news-card__footer">
-							<a class="gw-link-action" href="<?php echo esc_url( get_permalink( $post_item ) ); ?>">
+							<a class="gw-link-action" href="<?php echo esc_url( get_permalink( $gw_post_item ) ); ?>">
 								<?php esc_html_e( 'Read article', 'geowetlands-core' ); ?>
 								<span aria-hidden="true">→</span>
 							</a>

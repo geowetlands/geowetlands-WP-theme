@@ -20,17 +20,9 @@ $kb_url = home_url( '/knowledge-base/' );
 	<div class="wp-block-group alignwide">
 		<!-- wp:group {"className":"gw-section-header","layout":{"type":"flex","justifyContent":"space-between","flexWrap":"wrap"}} -->
 		<div class="wp-block-group gw-section-header">
-			<!-- wp:group {"layout":{"type":"default"}} -->
-			<div class="wp-block-group">
-				<!-- wp:paragraph {"className":"gw-section-header__eyebrow"} -->
-				<p class="gw-section-header__eyebrow"><?php esc_html_e( 'Curated Open Science Repository', 'geowetlands' ); ?></p>
-				<!-- /wp:paragraph -->
-
-				<!-- wp:heading {"level":2,"className":"gw-section-header__title"} -->
-				<h2 class="wp-block-heading gw-section-header__title"><?php esc_html_e( 'Knowledge Base by Resource Type', 'geowetlands' ); ?></h2>
-				<!-- /wp:heading -->
-			</div>
-			<!-- /wp:group -->
+			<!-- wp:heading {"level":2,"className":"gw-section-header__title"} -->
+			<h2 class="wp-block-heading gw-section-header__title"><?php esc_html_e( 'Knowledge Base by Resource Type', 'geowetlands' ); ?></h2>
+			<!-- /wp:heading -->
 
 			<!-- wp:buttons -->
 			<div class="wp-block-buttons">

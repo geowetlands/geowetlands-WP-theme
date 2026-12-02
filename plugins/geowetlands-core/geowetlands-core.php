@@ -3,7 +3,7 @@
  * Plugin Name:       GEO Wetlands Core
  * Plugin URI:        https://geowetlands.org
  * Description:       Core data model, custom post types, shared taxonomies, bidirectional relationships, REST endpoints, and dynamic blocks for the GEO Wetlands knowledge portal.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Author:            GEO Wetlands Initiative
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GEOWETLANDS_CORE_VERSION', '1.1.0' );
+define( 'GEOWETLANDS_CORE_VERSION', '1.2.0' );
 define( 'GEOWETLANDS_CORE_FILE', __FILE__ );
 define( 'GEOWETLANDS_CORE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'GEOWETLANDS_CORE_URL', plugin_dir_url( __FILE__ ) );
