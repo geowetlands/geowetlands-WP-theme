@@ -2,8 +2,10 @@
 /**
  * Server-side render for `geowetlands/latest-posts`.
  *
- * Queries recent `post` items in an asymmetric editorial layout (1 lead feature
- * paired with 2 stacked articles) using crisp typographic News / Blog metadata.
+ * Queries recent `post` items in a prominent asymmetric editorial layout:
+ * - Slot 1 (Lead): Prioritizes a post marked with `_gw_featured_frontpage = '1'`
+ *   (or Sticky post), otherwise falls back to the newest published post.
+ * - Slots 2+: Latest remaining published posts with compact thumbnails.
  *
  * @var array<string, mixed> $attributes Block attributes.
  *
@@ -15,16 +17,77 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $gw_posts_to_show = isset( $attributes['postsToShow'] ) ? max( 1, min( 9, absint( $attributes['postsToShow'] ) ) ) : 3;
+$gw_lead_post     = null;
 
-$gw_recent_posts = get_posts(
+// 1. Prefer a post explicitly ticked as "Feature as main post on the Front Page".
+$gw_featured_posts = get_posts(
 	array(
-		'post_type'      => 'post',
-		'post_status'    => 'publish',
-		'posts_per_page' => $gw_posts_to_show,
-		'orderby'        => 'date',
-		'order'          => 'DESC',
+		'post_type'           => 'post',
+		'post_status'         => 'publish',
+		'posts_per_page'      => 1,
+		'orderby'             => 'date',
+		'order'               => 'DESC',
+		'ignore_sticky_posts' => true,
+		// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Featured front-page spotlight flag.
+		'meta_key'            => '_gw_featured_frontpage',
+		// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Exact match on boolean flag '1'.
+		'meta_value'          => '1',
 	)
 );
+
+if ( ! empty( $gw_featured_posts ) ) {
+	$gw_lead_post = $gw_featured_posts[0];
+} else {
+	// 2. Fallback to WordPress native Sticky Post if one is set.
+	$gw_sticky_ids = get_option( 'sticky_posts' );
+	if ( is_array( $gw_sticky_ids ) && ! empty( $gw_sticky_ids ) ) {
+		$gw_sticky_posts = get_posts(
+			array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'post__in'            => array_map( 'absint', $gw_sticky_ids ),
+				'posts_per_page'      => 1,
+				'orderby'             => 'date',
+				'order'               => 'DESC',
+				'ignore_sticky_posts' => true,
+			)
+		);
+		if ( ! empty( $gw_sticky_posts ) ) {
+			$gw_lead_post = $gw_sticky_posts[0];
+		}
+	}
+}
+
+$gw_recent_posts = array();
+if ( $gw_lead_post instanceof WP_Post ) {
+	$gw_recent_posts[] = $gw_lead_post;
+	$gw_remaining      = $gw_posts_to_show - 1;
+	if ( $gw_remaining > 0 ) {
+		$gw_other_posts  = get_posts(
+			array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'posts_per_page'      => $gw_remaining,
+				'orderby'             => 'date',
+				'order'               => 'DESC',
+				'ignore_sticky_posts' => true,
+				'exclude'             => array( $gw_lead_post->ID ),
+			)
+		);
+		$gw_recent_posts = array_merge( $gw_recent_posts, $gw_other_posts );
+	}
+} else {
+	$gw_recent_posts = get_posts(
+		array(
+			'post_type'           => 'post',
+			'post_status'         => 'publish',
+			'posts_per_page'      => $gw_posts_to_show,
+			'orderby'             => 'date',
+			'order'               => 'DESC',
+			'ignore_sticky_posts' => true,
+		)
+	);
+}
 
 $gw_wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'gw-latest-posts' ) );
 ?>
@@ -39,21 +102,27 @@ $gw_wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'gw-lat
 				$gw_cat_slug  = $gw_first_cat ? $gw_first_cat->slug : 'news';
 				$gw_cat_name  = $gw_first_cat ? $gw_first_cat->name : __( 'News', 'geowetlands-core' );
 				$gw_raw_exc   = has_excerpt( $gw_post_item ) ? $gw_post_item->post_excerpt : wp_strip_all_tags( $gw_post_item->post_content );
-				$gw_excerpt   = wp_trim_words( $gw_raw_exc, $gw_is_lead ? 34 : 22, '…' );
-				$gw_thumb     = $gw_is_lead
-					? get_the_post_thumbnail(
-						$gw_post_item,
-						'large',
-						array(
-							'class'   => 'gw-news-card__img',
-							'loading' => 'lazy',
-						)
+				$gw_excerpt   = wp_trim_words( $gw_raw_exc, $gw_is_lead ? 34 : 20, '…' );
+				$gw_thumb     = get_the_post_thumbnail(
+					$gw_post_item,
+					$gw_is_lead ? 'large' : 'medium',
+					array(
+						'class'   => 'gw-news-card__img',
+						'loading' => 'lazy',
 					)
-					: '';
+				);
+				$gw_card_cls  = $gw_is_lead
+					? 'gw-news-card gw-news-card--lead'
+					: 'gw-news-card gw-news-card--secondary' . ( '' !== $gw_thumb ? ' has-thumb' : '' );
 				?>
-				<article class="gw-news-card<?php echo $gw_is_lead ? ' gw-news-card--lead' : ''; ?>">
+				<article class="<?php echo esc_attr( $gw_card_cls ); ?>">
 					<?php if ( '' !== $gw_thumb ) : ?>
-						<a class="gw-news-card__media" href="<?php echo esc_url( get_permalink( $gw_post_item ) ); ?>" tabindex="-1" aria-hidden="true">
+						<a
+							class="<?php echo esc_attr( $gw_is_lead ? 'gw-news-card__media' : 'gw-news-card__thumb' ); ?>"
+							href="<?php echo esc_url( get_permalink( $gw_post_item ) ); ?>"
+							tabindex="-1"
+							aria-hidden="true"
+						>
 							<?php echo wp_kses_post( $gw_thumb ); ?>
 						</a>
 					<?php endif; ?>
@@ -91,7 +160,7 @@ $gw_wrapper_attributes = get_block_wrapper_attributes( array( 'class' => 'gw-lat
 		</div>
 	<?php else : ?>
 		<div class="gw-empty-state gw-empty-state--compact">
-			<p><?php esc_html_e( 'News and community blog articles will appear here once published.', 'geowetlands-core' ); ?></p>
+			<p><?php esc_html_e( 'News articles will appear here once published.', 'geowetlands-core' ); ?></p>
 		</div>
 	<?php endif; ?>
 </div>

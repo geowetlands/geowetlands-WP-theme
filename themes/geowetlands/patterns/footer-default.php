@@ -13,11 +13,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$logo_url     = get_theme_file_uri( 'assets/images/geo-wetlands-logo.png' );
-$geogroup_url = get_theme_file_uri( 'assets/images/geogroup-logo.png' );
-$kb_url       = home_url( '/knowledge-base/' );
-$gww_url      = (string) get_option( 'geowetlands_gww_url', 'https://www.globalwetlandwatch.org' );
-$atlas_url    = (string) get_option( 'geowetlands_atlas_url', 'https://atlas.geowetlands.org' );
+$logo_url      = get_theme_file_uri( 'assets/images/geo-wetlands-logo.png' );
+$geogroup_url  = get_theme_file_uri( 'assets/images/geogroup-logo.png' );
+$kb_url        = home_url( '/knowledge-base/' );
+$posts_page_id = (int) get_option( 'page_for_posts', 0 );
+$news_url      = $posts_page_id > 0 ? get_permalink( $posts_page_id ) : home_url( '/news-blogs/' );
+$gww_url       = (string) get_option( 'geowetlands_gww_url', 'https://www.globalwetlandwatch.org' );
+$atlas_url     = (string) get_option( 'geowetlands_atlas_url', 'https://atlas.geowetlands.org' );
 ?>
 <!-- wp:html -->
 <div class="gw-site-footer">
@@ -65,14 +67,13 @@ $atlas_url    = (string) get_option( 'geowetlands_atlas_url', 'https://atlas.geo
 			</nav>
 
 			<nav aria-label="<?php esc_attr_e( 'Knowledge Base footer navigation', 'geowetlands' ); ?>">
-				<h2 class="gw-footer-heading"><?php esc_html_e( 'Knowledge & Latest', 'geowetlands' ); ?></h2>
+				<h2 class="gw-footer-heading"><?php esc_html_e( 'Knowledge & News', 'geowetlands' ); ?></h2>
 				<ul class="gw-footer-links">
 					<li><a href="<?php echo esc_url( $kb_url ); ?>"><?php esc_html_e( 'Knowledge Base Explorer', 'geowetlands' ); ?></a></li>
 					<li><a href="<?php echo esc_url( add_query_arg( 'resource_type', 'dataset', $kb_url ) ); ?>"><?php esc_html_e( 'Datasets', 'geowetlands' ); ?></a></li>
 					<li><a href="<?php echo esc_url( add_query_arg( 'resource_type', 'methodology', $kb_url ) ); ?>"><?php esc_html_e( 'Methodologies', 'geowetlands' ); ?></a></li>
 					<li><a href="<?php echo esc_url( add_query_arg( 'resource_type', 'software', $kb_url ) ); ?>"><?php esc_html_e( 'Open Software & Toolboxes', 'geowetlands' ); ?></a></li>
-					<li><a href="<?php echo esc_url( home_url( '/news-blogs/' ) ); ?>"><?php esc_html_e( 'News & Blogs', 'geowetlands' ); ?></a></li>
-					<li><a href="<?php echo esc_url( home_url( '/events/' ) ); ?>"><?php esc_html_e( 'Events Calendar', 'geowetlands' ); ?></a></li>
+					<li><a href="<?php echo esc_url( $news_url ); ?>"><?php esc_html_e( 'News', 'geowetlands' ); ?></a></li>
 				</ul>
 			</nav>
 

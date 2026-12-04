@@ -2,11 +2,11 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "geowetlands/latest-posts",
-	"version": "1.0.0",
-	"title": "Latest News & Blogs",
+	"version": "1.4.0",
+	"title": "Latest News",
 	"category": "geowetlands",
 	"icon": "megaphone",
-	"description": "Displays the latest standard posts with News / Blog category badges.",
+	"description": "Displays the latest News posts with an asymmetric featured spotlight (supporting the Front Page Spotlight tickbox) and thumbnails on secondary posts.",
 	"supports": {
 		"align": [ "wide", "full" ],
 		"html": false

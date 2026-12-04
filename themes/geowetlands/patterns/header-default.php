@@ -13,9 +13,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$logo_url     = get_theme_file_uri( 'assets/images/geo-wetlands-logo.png' );
-$geogroup_url = get_theme_file_uri( 'assets/images/geogroup-logo.png' );
-$kb_url       = home_url( '/knowledge-base/' );
+$logo_url      = get_theme_file_uri( 'assets/images/geo-wetlands-logo.png' );
+$geogroup_url  = get_theme_file_uri( 'assets/images/geogroup-logo.png' );
+$kb_url        = home_url( '/knowledge-base/' );
+$posts_page_id = (int) get_option( 'page_for_posts', 0 );
+$news_url      = $posts_page_id > 0 ? get_permalink( $posts_page_id ) : home_url( '/news-blogs/' );
 ?>
 <!-- wp:html -->
 <div class="gw-site-header">
@@ -40,10 +42,7 @@ $kb_url       = home_url( '/knowledge-base/' );
 		<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Contact', 'geowetlands' ); ?>","url":"<?php echo esc_url( home_url( '/contact/' ) ); ?>","kind":"custom"} /-->
 	<!-- /wp:navigation-submenu -->
 
-	<!-- wp:navigation-submenu {"label":"<?php esc_attr_e( 'Latest', 'geowetlands' ); ?>","url":"<?php echo esc_url( home_url( '/news-blogs/' ) ); ?>","kind":"custom"} -->
-		<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'News & Blogs', 'geowetlands' ); ?>","url":"<?php echo esc_url( home_url( '/news-blogs/' ) ); ?>","kind":"custom"} /-->
-		<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Events', 'geowetlands' ); ?>","url":"<?php echo esc_url( home_url( '/events/' ) ); ?>","kind":"custom"} /-->
-	<!-- /wp:navigation-submenu -->
+	<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'News', 'geowetlands' ); ?>","url":"<?php echo esc_url( $news_url ); ?>","kind":"custom"} /-->
 
 	<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Knowledge Base', 'geowetlands' ); ?>","url":"<?php echo esc_url( $kb_url ); ?>","kind":"custom"} /-->
 <!-- /wp:navigation -->

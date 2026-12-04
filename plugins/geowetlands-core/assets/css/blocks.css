@@ -738,11 +738,11 @@ a.gw-chip:focus-visible {
 }
 
 /* ==========================================================================
-   Latest News & Blogs — Asymmetric Editorial Feature + Stacked Column
+   Latest News — Prominent Asymmetric Editorial Feature + Thumbnail Stack
    ========================================================================== */
 .gw-news-grid {
 	display: grid;
-	grid-template-columns: 1.35fr 1fr;
+	grid-template-columns: 1.25fr 1fr;
 	gap: 28px;
 	align-items: stretch;
 }
@@ -753,6 +753,13 @@ a.gw-chip:focus-visible {
 	background: #ffffff;
 	border-top: 1px solid var(--gw-border);
 	padding-top: 20px;
+}
+
+.gw-news-card--secondary.has-thumb {
+	display: grid;
+	grid-template-columns: 152px 1fr;
+	gap: 18px;
+	align-items: start;
 }
 
 .gw-news-card--lead {
@@ -777,26 +784,39 @@ a.gw-chip:focus-visible {
 	background: var(--gw-surface);
 }
 
+.gw-news-card__thumb {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	border-radius: var(--gw-radius);
+	overflow: hidden;
+	background: var(--gw-surface);
+	border: 1px solid var(--gw-border);
+}
+
 .gw-news-card__img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
+	display: block;
 	transition: transform 240ms var(--gw-ease);
 }
 
 .gw-news-card:hover .gw-news-card__img {
-	transform: scale(1.02);
+	transform: scale(1.03);
 }
 
 .gw-news-card__body {
 	display: flex;
 	flex-direction: column;
-	gap: 10px;
+	gap: 8px;
 	flex: 1;
+	min-width: 0;
 }
 
 .gw-news-card--lead .gw-news-card__body {
 	padding: 26px;
+	gap: 10px;
 }
 
 .gw-news-card__title {
@@ -830,9 +850,14 @@ a.gw-chip:focus-visible {
 	flex: 1;
 }
 
+.gw-news-card--secondary .gw-news-card__excerpt {
+	font-size: var(--gw-text-sm);
+	line-height: 1.55;
+}
+
 .gw-news-card__footer {
 	margin-top: auto;
-	padding-top: 8px;
+	padding-top: 6px;
 }
 
 /* ==========================================================================
@@ -1275,5 +1300,10 @@ a.gw-chip:focus-visible {
 		flex-direction: row;
 		align-items: baseline;
 		gap: 8px;
+	}
+
+	.gw-news-card--secondary.has-thumb {
+		grid-template-columns: 112px 1fr;
+		gap: 14px;
 	}
 }

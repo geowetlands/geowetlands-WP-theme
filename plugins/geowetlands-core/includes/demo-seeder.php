@@ -41,7 +41,7 @@ function geowetlands_core_provision_portal_pages() {
 			'content' => '',
 		),
 		'news-blogs'     => array(
-			'title'   => __( 'News & Blogs', 'geowetlands-core' ),
+			'title'   => __( 'News', 'geowetlands-core' ),
 			'content' => '',
 		),
 		'privacy-policy' => array(

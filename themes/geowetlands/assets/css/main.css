@@ -326,17 +326,17 @@ body.home .gw-hero {
 	display: block;
 }
 
-/* Lighter atmospheric teal scrim letting satellite imagery shine while preserving WCAG AA text contrast */
+/* Light, localized atmospheric scrim letting satellite imagery shine vividly while keeping text WCAG AA readable */
 .gw-hero__scrim {
 	position: absolute;
 	inset: 0;
 	background:
-		radial-gradient(ellipse 78% 66% at 50% 48%, rgba(7, 27, 34, 0.36) 0%, rgba(7, 27, 34, 0.12) 72%, rgba(7, 27, 34, 0.28) 100%),
+		radial-gradient(ellipse 68% 54% at 50% 46%, rgba(7, 26, 33, 0.30) 0%, rgba(7, 26, 33, 0.05) 74%, rgba(7, 26, 33, 0.12) 100%),
 		linear-gradient(
 			180deg,
-			rgba(8, 30, 38, 0.38) 0%,
-			rgba(10, 44, 54, 0.24) 48%,
-			rgba(8, 28, 36, 0.56) 100%
+			rgba(8, 30, 38, 0.16) 0%,
+			rgba(10, 44, 54, 0.06) 52%,
+			rgba(8, 28, 36, 0.36) 100%
 		);
 }
 

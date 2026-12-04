@@ -231,6 +231,14 @@ function geowetlands_core_register_meta_fields() {
 				'default'           => 30,
 			),
 		),
+		'post'        => array(
+			'_gw_featured_frontpage' => array(
+				'type'              => 'string',
+				'description'       => __( 'Whether this News post is pinned as the main featured story on the Front Page ("1" or "0").', 'geowetlands-core' ),
+				'sanitize_callback' => 'geowetlands_core_sanitize_flag_meta',
+				'default'           => '0',
+			),
+		),
 	);
 
 	foreach ( $meta_definitions as $post_type => $fields ) {
@@ -319,7 +327,7 @@ function geowetlands_core_enqueue_admin_assets( $hook_suffix ) {
 add_action( 'admin_enqueue_scripts', 'geowetlands_core_enqueue_admin_assets' );
 
 /**
- * Registers native meta boxes for all GEO Wetlands custom post types and the Front Page.
+ * Registers native meta boxes for all GEO Wetlands custom post types, standard posts, and the Front Page.
  *
  * @param string           $post_type Current post type.
  * @param WP_Post|stdClass $post      Current post object.
@@ -336,6 +344,15 @@ function geowetlands_core_register_meta_boxes( $post_type, $post = null ) {
 			'high'
 		);
 	}
+
+	add_meta_box(
+		'geowetlands_post_frontpage_meta',
+		__( 'Front Page Spotlight', 'geowetlands-core' ),
+		'geowetlands_core_render_post_frontpage_meta_box',
+		'post',
+		'side',
+		'high'
+	);
 
 	add_meta_box(
 		'geowetlands_kb_resource_meta',
@@ -729,7 +746,35 @@ function geowetlands_core_render_front_hero_meta_box( $post ) {
 }
 
 /**
- * Saves custom meta fields for GEO Wetlands CPTs and Front Page when submitted from WP Admin.
+ * Renders the Front Page Spotlight meta box on standard News posts.
+ *
+ * @param WP_Post $post Current post object.
+ * @return void
+ */
+function geowetlands_core_render_post_frontpage_meta_box( $post ) {
+	wp_nonce_field( 'geowetlands_save_meta_' . $post->ID, 'geowetlands_meta_nonce' );
+	$is_featured = '1' === (string) get_post_meta( $post->ID, '_gw_featured_frontpage', true );
+	?>
+	<p style="margin:6px 0;">
+		<label class="gw-checkbox-label" for="gw_featured_frontpage">
+			<input
+				type="checkbox"
+				id="gw_featured_frontpage"
+				name="_gw_featured_frontpage"
+				value="1"
+				<?php checked( $is_featured ); ?>
+			/>
+			<span><?php esc_html_e( 'Feature as main post on the Front Page', 'geowetlands-core' ); ?></span>
+		</label>
+	</p>
+	<p class="description" style="margin:6px 0 0;">
+		<?php esc_html_e( 'Pins this article into the large lead News slot on the landing page regardless of publication date.', 'geowetlands-core' ); ?>
+	</p>
+	<?php
+}
+
+/**
+ * Saves custom meta fields for GEO Wetlands CPTs, standard posts, and Front Page when submitted from WP Admin.
  *
  * @param int     $post_id Post ID.
  * @param WP_Post $post    Post object.
@@ -758,6 +803,11 @@ function geowetlands_core_save_meta_boxes( $post_id, $post ) {
 	}
 
 	switch ( $post->post_type ) {
+		case 'post':
+			$is_featured = isset( $_POST['_gw_featured_frontpage'] ) ? '1' : '0';
+			update_post_meta( $post_id, '_gw_featured_frontpage', $is_featured );
+			break;
+
 		case 'page':
 			$gallery_csv = isset( $_POST['_gw_hero_gallery_ids'] ) ? geowetlands_core_sanitize_id_csv( wp_unslash( $_POST['_gw_hero_gallery_ids'] ) ) : '';
 			$interval    = isset( $_POST['_gw_hero_interval_seconds'] ) ? geowetlands_core_sanitize_hero_interval( wp_unslash( $_POST['_gw_hero_interval_seconds'] ) ) : 30;
@@ -818,6 +868,33 @@ function geowetlands_core_save_meta_boxes( $post_id, $post ) {
 	}
 }
 add_action( 'save_post', 'geowetlands_core_save_meta_boxes', 10, 2 );
+
+/**
+ * Adds Front Page Spotlight column to standard Posts list table.
+ *
+ * @param array<string, string> $columns Existing columns.
+ * @return array<string, string>
+ */
+function geowetlands_core_post_admin_columns( $columns ) {
+	$columns['gw_featured_frontpage'] = __( 'Front Page', 'geowetlands-core' );
+	return $columns;
+}
+add_filter( 'manage_post_posts_columns', 'geowetlands_core_post_admin_columns' );
+
+/**
+ * Renders Front Page Spotlight column value on standard Posts list table.
+ *
+ * @param string $column  Column key.
+ * @param int    $post_id Post ID.
+ * @return void
+ */
+function geowetlands_core_render_post_admin_column( $column, $post_id ) {
+	if ( 'gw_featured_frontpage' === $column ) {
+		$is_featured = '1' === (string) get_post_meta( $post_id, '_gw_featured_frontpage', true );
+		echo $is_featured ? '<strong>' . esc_html__( 'Featured', 'geowetlands-core' ) . '</strong>' : '&mdash;';
+	}
+}
+add_action( 'manage_post_posts_custom_column', 'geowetlands_core_render_post_admin_column', 10, 2 );
 
 /**
  * Adds custom columns to WP Admin list tables for Partners, Projects, and Events.
