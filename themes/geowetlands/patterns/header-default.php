@@ -111,9 +111,20 @@ $news_url      = $posts_page_id > 0 ? get_permalink( $posts_page_id ) : home_url
 
 		<div class="gw-search-dialog__links">
 			<span><?php esc_html_e( 'Explore directly:', 'geowetlands' ); ?></span>
-			<a class="gw-chip" href="<?php echo esc_url( add_query_arg( 'resource_type', 'dataset', $kb_url ) ); ?>"><?php esc_html_e( 'Datasets', 'geowetlands' ); ?></a>
-			<a class="gw-chip" href="<?php echo esc_url( add_query_arg( 'resource_type', 'methodology', $kb_url ) ); ?>"><?php esc_html_e( 'Methodologies', 'geowetlands' ); ?></a>
-			<a class="gw-chip" href="<?php echo esc_url( add_query_arg( 'resource_type', 'software', $kb_url ) ); ?>"><?php esc_html_e( 'Software', 'geowetlands' ); ?></a>
+			<?php
+			$gw_header_types = function_exists( 'geowetlands_core_get_ordered_resource_types' ) ? geowetlands_core_get_ordered_resource_types() : array();
+			if ( ! empty( $gw_header_types ) ) :
+				foreach ( $gw_header_types as $gw_header_type ) :
+					?>
+					<a class="gw-chip" href="<?php echo esc_url( add_query_arg( 'resource_type', $gw_header_type->slug, $kb_url ) ); ?>"><?php echo esc_html( $gw_header_type->name ); ?></a>
+					<?php
+				endforeach;
+			else :
+				?>
+				<a class="gw-chip" href="<?php echo esc_url( add_query_arg( 'resource_type', 'dataset', $kb_url ) ); ?>"><?php esc_html_e( 'Datasets', 'geowetlands' ); ?></a>
+				<a class="gw-chip" href="<?php echo esc_url( add_query_arg( 'resource_type', 'methodology', $kb_url ) ); ?>"><?php esc_html_e( 'Methodologies', 'geowetlands' ); ?></a>
+				<a class="gw-chip" href="<?php echo esc_url( add_query_arg( 'resource_type', 'tools', $kb_url ) ); ?>"><?php esc_html_e( 'Tools', 'geowetlands' ); ?></a>
+			<?php endif; ?>
 			<a class="gw-chip" href="<?php echo esc_url( $kb_url ); ?>"><?php esc_html_e( 'Knowledge Base Explorer →', 'geowetlands' ); ?></a>
 		</div>
 	</dialog>

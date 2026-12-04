@@ -71,9 +71,20 @@ $gmw_url       = (string) get_option( 'geowetlands_gmw_url', 'https://www.global
 				<h2 class="gw-footer-heading"><?php esc_html_e( 'Knowledge & News', 'geowetlands' ); ?></h2>
 				<ul class="gw-footer-links">
 					<li><a href="<?php echo esc_url( $kb_url ); ?>"><?php esc_html_e( 'Knowledge Base Explorer', 'geowetlands' ); ?></a></li>
-					<li><a href="<?php echo esc_url( add_query_arg( 'resource_type', 'dataset', $kb_url ) ); ?>"><?php esc_html_e( 'Datasets', 'geowetlands' ); ?></a></li>
-					<li><a href="<?php echo esc_url( add_query_arg( 'resource_type', 'methodology', $kb_url ) ); ?>"><?php esc_html_e( 'Methodologies', 'geowetlands' ); ?></a></li>
-					<li><a href="<?php echo esc_url( add_query_arg( 'resource_type', 'software', $kb_url ) ); ?>"><?php esc_html_e( 'Open Software & Toolboxes', 'geowetlands' ); ?></a></li>
+					<?php
+					$gw_footer_types = function_exists( 'geowetlands_core_get_ordered_resource_types' ) ? geowetlands_core_get_ordered_resource_types() : array();
+					if ( ! empty( $gw_footer_types ) ) :
+						foreach ( $gw_footer_types as $gw_footer_type ) :
+							?>
+							<li><a href="<?php echo esc_url( add_query_arg( 'resource_type', $gw_footer_type->slug, $kb_url ) ); ?>"><?php echo esc_html( $gw_footer_type->name ); ?></a></li>
+							<?php
+						endforeach;
+					else :
+						?>
+						<li><a href="<?php echo esc_url( add_query_arg( 'resource_type', 'dataset', $kb_url ) ); ?>"><?php esc_html_e( 'Datasets', 'geowetlands' ); ?></a></li>
+						<li><a href="<?php echo esc_url( add_query_arg( 'resource_type', 'methodology', $kb_url ) ); ?>"><?php esc_html_e( 'Methodologies', 'geowetlands' ); ?></a></li>
+						<li><a href="<?php echo esc_url( add_query_arg( 'resource_type', 'tools', $kb_url ) ); ?>"><?php esc_html_e( 'Tools', 'geowetlands' ); ?></a></li>
+					<?php endif; ?>
 					<li><a href="<?php echo esc_url( $news_url ); ?>"><?php esc_html_e( 'News', 'geowetlands' ); ?></a></li>
 				</ul>
 			</nav>

@@ -153,24 +153,19 @@ $gw_first_caption      = $gw_has_imagery ? $gw_slides[0]['caption'] : '';
 			</button>
 		</form>
 
-		<div class="gw-hero__quick-links" aria-label="<?php esc_attr_e( 'Browse by Resource Type', 'geowetlands-core' ); ?>">
-			<span><?php esc_html_e( 'Browse:', 'geowetlands-core' ); ?></span>
-			<a class="gw-hero__quick-pill" href="<?php echo esc_url( add_query_arg( 'resource_type', 'dataset', $gw_kb_url ) ); ?>">
-				<?php esc_html_e( 'Datasets', 'geowetlands-core' ); ?>
-			</a>
-			<a class="gw-hero__quick-pill" href="<?php echo esc_url( add_query_arg( 'resource_type', 'methodology', $gw_kb_url ) ); ?>">
-				<?php esc_html_e( 'Methodologies', 'geowetlands-core' ); ?>
-			</a>
-			<a class="gw-hero__quick-pill" href="<?php echo esc_url( add_query_arg( 'resource_type', 'case-study', $gw_kb_url ) ); ?>">
-				<?php esc_html_e( 'Case Studies', 'geowetlands-core' ); ?>
-			</a>
-			<a class="gw-hero__quick-pill" href="<?php echo esc_url( add_query_arg( 'resource_type', 'course', $gw_kb_url ) ); ?>">
-				<?php esc_html_e( 'Courses', 'geowetlands-core' ); ?>
-			</a>
-			<a class="gw-hero__quick-pill" href="<?php echo esc_url( add_query_arg( 'resource_type', 'software', $gw_kb_url ) ); ?>">
-				<?php esc_html_e( 'Software', 'geowetlands-core' ); ?>
-			</a>
-		</div>
+		<?php
+		$gw_hero_resource_terms = geowetlands_core_get_ordered_resource_types();
+		if ( ! empty( $gw_hero_resource_terms ) ) :
+			?>
+			<div class="gw-hero__quick-links" aria-label="<?php esc_attr_e( 'Browse by Resource Type', 'geowetlands-core' ); ?>">
+				<span><?php esc_html_e( 'Browse:', 'geowetlands-core' ); ?></span>
+				<?php foreach ( $gw_hero_resource_terms as $gw_resource_term ) : ?>
+					<a class="gw-hero__quick-pill" href="<?php echo esc_url( add_query_arg( 'resource_type', $gw_resource_term->slug, $gw_kb_url ) ); ?>">
+						<?php echo esc_html( $gw_resource_term->name ); ?>
+					</a>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
 	</div>
 
 	<?php if ( $gw_has_imagery && ( $gw_is_carousel || '' !== $gw_first_caption ) ) : ?>

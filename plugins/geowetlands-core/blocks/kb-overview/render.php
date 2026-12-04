@@ -20,12 +20,12 @@ if ( ! $kb_base_url ) {
 	$kb_base_url = home_url( '/knowledge-base/' );
 }
 
-$ordered_slugs = array( 'dataset', 'methodology', 'case-study', 'course', 'software' );
-$cards         = array();
+$resource_terms = geowetlands_core_get_ordered_resource_types();
+$cards          = array();
 
-foreach ( $ordered_slugs as $slug ) {
-	$gw_term = get_term_by( 'slug', $slug, 'resource_type' );
-	$style   = geowetlands_core_get_resource_type_style( $slug );
+foreach ( $resource_terms as $gw_term ) {
+	$slug  = $gw_term->slug;
+	$style = geowetlands_core_get_resource_type_style( $slug );
 
 	$recent_posts = get_posts(
 		array(
@@ -47,9 +47,9 @@ foreach ( $ordered_slugs as $slug ) {
 
 	$cards[] = array(
 		'slug'        => $slug,
-		'name'        => $gw_term instanceof WP_Term ? $gw_term->name : $style['label'],
-		'description' => $gw_term instanceof WP_Term && '' !== $gw_term->description ? $gw_term->description : '',
-		'count'       => $gw_term instanceof WP_Term ? (int) $gw_term->count : count( $recent_posts ),
+		'name'        => $gw_term->name,
+		'description' => '' !== $gw_term->description ? $gw_term->description : '',
+		'count'       => (int) $gw_term->count,
 		'color'       => $style['color'],
 		'url'         => add_query_arg( 'resource_type', $slug, $kb_base_url ),
 		'posts'       => $recent_posts,

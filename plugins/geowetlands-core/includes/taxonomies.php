@@ -315,6 +315,55 @@ function geowetlands_core_seed_default_terms() {
 }
 
 /**
+ * Returns all `resource_type` taxonomy terms in a predictable priority order,
+ * with any additional custom terms appended alphabetically.
+ *
+ * @return array<int, WP_Term>
+ */
+function geowetlands_core_get_ordered_resource_types() {
+	if ( ! taxonomy_exists( 'resource_type' ) ) {
+		return array();
+	}
+
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'resource_type',
+			'hide_empty' => false,
+			'orderby'    => 'name',
+			'order'      => 'ASC',
+		)
+	);
+
+	if ( is_wp_error( $terms ) || empty( $terms ) ) {
+		return array();
+	}
+
+	$priority = array(
+		'dataset'     => 10,
+		'methodology' => 20,
+		'case-study'  => 30,
+		'course'      => 40,
+		'tools'       => 50,
+		'tool'        => 51,
+		'software'    => 52,
+	);
+
+	usort(
+		$terms,
+		static function ( $a, $b ) use ( $priority ) {
+			$pa = isset( $priority[ $a->slug ] ) ? $priority[ $a->slug ] : 100;
+			$pb = isset( $priority[ $b->slug ] ) ? $priority[ $b->slug ] : 100;
+			if ( $pa !== $pb ) {
+				return $pa <=> $pb;
+			}
+			return strcasecmp( $a->name, $b->name );
+		}
+	);
+
+	return $terms;
+}
+
+/**
  * Returns the WCAG AA badge color metadata for a given resource_type slug.
  *
  * @param string $slug The resource_type term slug.
@@ -342,6 +391,16 @@ function geowetlands_core_get_resource_type_style( $slug ) {
 			'label' => __( 'Course', 'geowetlands-core' ),
 			'color' => '#7C3AED',
 		),
+		'tools'       => array(
+			'slug'  => 'tools',
+			'label' => __( 'Tools', 'geowetlands-core' ),
+			'color' => '#B45309',
+		),
+		'tool'        => array(
+			'slug'  => 'tool',
+			'label' => __( 'Tool', 'geowetlands-core' ),
+			'color' => '#B45309',
+		),
 		'software'    => array(
 			'slug'  => 'software',
 			'label' => __( 'Software', 'geowetlands-core' ),
@@ -353,9 +412,13 @@ function geowetlands_core_get_resource_type_style( $slug ) {
 		return $styles[ $slug ];
 	}
 
+	// Deterministic WCAG AA badge colors for custom administrator-created resource types.
+	$fallback_palette = array( '#0D7A6D', '#0059A5', '#2B6CB0', '#7C3AED', '#B45309', '#1E6050' );
+	$palette_index    = abs( crc32( (string) $slug ) ) % count( $fallback_palette );
+
 	return array(
 		'slug'  => sanitize_key( $slug ),
 		'label' => ucwords( str_replace( '-', ' ', $slug ) ),
-		'color' => '#0D7A6D',
+		'color' => $fallback_palette[ $palette_index ],
 	);
 }

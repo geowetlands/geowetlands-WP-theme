@@ -3,7 +3,7 @@
  * Plugin Name:       GEO Wetlands Core
  * Plugin URI:        https://geowetlands.org
  * Description:       Core data model, custom post types, shared taxonomies, bidirectional relationships, REST endpoints, and dynamic blocks for the GEO Wetlands knowledge portal.
- * Version:           1.4.1
+ * Version:           1.4.2
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Author:            GEO Wetlands Initiative
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GEOWETLANDS_CORE_VERSION', '1.4.1' );
+define( 'GEOWETLANDS_CORE_VERSION', '1.4.2' );
 define( 'GEOWETLANDS_CORE_FILE', __FILE__ );
 define( 'GEOWETLANDS_CORE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'GEOWETLANDS_CORE_URL', plugin_dir_url( __FILE__ ) );
@@ -58,13 +58,14 @@ function geowetlands_core_deactivate() {
 register_deactivation_hook( __FILE__, 'geowetlands_core_deactivate' );
 
 /**
- * Ensures default taxonomy terms exist even when plugin is enabled via CLI or container mounts.
+ * Ensures default taxonomy terms exist on fresh installs (including CLI or container mounts)
+ * without re-creating terms that an administrator has intentionally deleted later.
  *
  * @return void
  */
 function geowetlands_core_maybe_seed_terms() {
-	$seeded_version = get_option( 'geowetlands_core_seeded_version', '' );
-	if ( GEOWETLANDS_CORE_VERSION !== $seeded_version ) {
+	$seeded_version = (string) get_option( 'geowetlands_core_seeded_version', '' );
+	if ( '' === $seeded_version ) {
 		geowetlands_core_seed_default_terms();
 		update_option( 'geowetlands_core_seeded_version', GEOWETLANDS_CORE_VERSION );
 	}
