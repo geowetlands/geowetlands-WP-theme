@@ -20,6 +20,7 @@ $posts_page_id = (int) get_option( 'page_for_posts', 0 );
 $news_url      = $posts_page_id > 0 ? get_permalink( $posts_page_id ) : home_url( '/news-blogs/' );
 $gww_url       = (string) get_option( 'geowetlands_gww_url', 'https://www.globalwetlandwatch.org' );
 $atlas_url     = (string) get_option( 'geowetlands_atlas_url', 'https://atlas.geowetlands.org' );
+$gmw_url       = (string) get_option( 'geowetlands_gmw_url', 'https://www.globalmangrovewatch.org' );
 ?>
 <!-- wp:html -->
 <div class="gw-site-footer">
@@ -88,6 +89,11 @@ $atlas_url     = (string) get_option( 'geowetlands_atlas_url', 'https://atlas.ge
 					<li>
 						<a href="<?php echo esc_url( $atlas_url ); ?>" target="_blank" rel="noopener noreferrer">
 							<?php esc_html_e( 'Wetland Atlas ↗', 'geowetlands' ); ?>
+						</a>
+					</li>
+					<li>
+						<a href="<?php echo esc_url( $gmw_url ); ?>" target="_blank" rel="noopener noreferrer">
+							<?php esc_html_e( 'Global Mangrove Watch ↗', 'geowetlands' ); ?>
 						</a>
 					</li>
 					<li>

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GEOWETLANDS_THEME_VERSION', '1.4.0' );
+define( 'GEOWETLANDS_THEME_VERSION', '1.4.1' );
 
 /**
  * Sets up theme defaults and registers support for WordPress Block Theme features.
@@ -82,9 +82,9 @@ function geowetlands_register_pattern_categories() {
 add_action( 'init', 'geowetlands_register_pattern_categories' );
 
 /**
- * Registers configurable portal URL settings (Global Wetland Watch & Wetland Atlas)
- * so administrators can update external portal URLs via Settings -> General or REST API,
- * in addition to editing the Portals Callout block pattern directly in the Site Editor.
+ * Registers configurable portal URL settings (Global Wetland Watch, Wetland Atlas,
+ * and Global Mangrove Watch) so administrators can update external portal URLs via
+ * Settings -> Reading or REST API, in addition to editing the Portals Callout pattern.
  *
  * @return void
  */
@@ -112,11 +112,23 @@ function geowetlands_register_portal_settings() {
 			'default'           => 'https://atlas.geowetlands.org',
 		)
 	);
+
+	register_setting(
+		'reading',
+		'geowetlands_gmw_url',
+		array(
+			'type'              => 'string',
+			'description'       => __( 'External URL for Global Mangrove Watch portal.', 'geowetlands' ),
+			'sanitize_callback' => 'esc_url_raw',
+			'show_in_rest'      => true,
+			'default'           => 'https://www.globalmangrovewatch.org',
+		)
+	);
 }
 add_action( 'init', 'geowetlands_register_portal_settings' );
 
 /**
- * Adds Global Wetland Watch and Wetland Atlas URL fields to Settings -> Reading.
+ * Adds Global Wetland Watch, Wetland Atlas, and Global Mangrove Watch URL fields to Settings -> Reading.
  *
  * @return void
  */
@@ -125,7 +137,7 @@ function geowetlands_register_reading_fields() {
 		'geowetlands_portals_section',
 		__( 'GEO Wetlands Geospatial Portals', 'geowetlands' ),
 		static function () {
-			echo '<p>' . esc_html__( 'Default URLs used by the Geospatial Data Portals Callout pattern.', 'geowetlands' ) . '</p>';
+			echo '<p>' . esc_html__( 'Default URLs used by the Geospatial Data Portals Callout pattern and footer links.', 'geowetlands' ) . '</p>';
 		},
 		'reading'
 	);
@@ -151,6 +163,20 @@ function geowetlands_register_reading_fields() {
 			$val = (string) get_option( 'geowetlands_atlas_url', 'https://atlas.geowetlands.org' );
 			printf(
 				'<input type="url" id="geowetlands_atlas_url" name="geowetlands_atlas_url" value="%s" class="regular-text code" />',
+				esc_attr( $val )
+			);
+		},
+		'reading',
+		'geowetlands_portals_section'
+	);
+
+	add_settings_field(
+		'geowetlands_gmw_url',
+		__( 'Global Mangrove Watch URL', 'geowetlands' ),
+		static function () {
+			$val = (string) get_option( 'geowetlands_gmw_url', 'https://www.globalmangrovewatch.org' );
+			printf(
+				'<input type="url" id="geowetlands_gmw_url" name="geowetlands_gmw_url" value="%s" class="regular-text code" />',
 				esc_attr( $val )
 			);
 		},

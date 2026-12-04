@@ -600,6 +600,12 @@ body.home .gw-hero {
 .gw-portal-card p {
 	font-size: var(--gw-text-body);
 	max-width: 58ch;
+	flex: 1;
+}
+
+.gw-portal-card .wp-block-buttons {
+	margin-top: auto !important;
+	padding-top: 20px;
 }
 
 /* ==========================================================================
